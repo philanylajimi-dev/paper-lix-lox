@@ -1,0 +1,82 @@
+# PAPER LIX LOX — publication automatique sur GitHub Pages.
+#
+# À chaque poussée sur `main`, le catalogue est régénéré depuis les données
+# (data/products.mjs, data/site.mjs) puis déployé. C'est le point du workflow :
+# le site en ligne ne peut pas se désynchroniser des données, même si quelqu'un
+# modifie un prix sans relancer `node build.mjs` en local.
+#
+# Le déploiement est bloqué si une vérification échoue : mieux vaut garder
+# l'ancienne version en ligne qu'en publier une avec une image manquante ou
+# une langue incomplète.
+#
+# Pré-requis côté dépôt : Settings → Pages → Source = « GitHub Actions ».
+
+name: Déploiement du catalogue
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un seul déploiement à la fois ; on ne coupe pas celui qui est en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    name: Générer et vérifier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Le build échoue de lui-même si une langue a une clé de moins que les
+      # autres, si une liste n'a pas le même nombre d'entrées dans les trois
+      # langues, ou si un marqueur {clé} ne trouve pas sa valeur.
+      - name: Générer le catalogue
+        run: node build.mjs
+
+      - name: Contrôles avant publication
+        run: node verifier.mjs
+
+      # On ne publie que ce qui est servi au visiteur. Les sources du
+      # générateur et la documentation restent dans le dépôt, hors du site.
+      - name: Assembler le site
+        run: |
+          mkdir -p _site
+          cp index.html robots.txt sitemap.xml .nojekyll _site/
+          cp -R assets _site/assets
+          echo "Fichiers déployés :"
+          find _site -type f | sort | sed 's/^/  /'
+          echo "Poids total : $(du -sh _site | cut -f1)"
+
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Téléverser le site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deployer:
+    name: Publier
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deploiement
+        uses: actions/deploy-pages@v4

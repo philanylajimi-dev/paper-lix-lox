@@ -26,7 +26,10 @@ conditions, puis contacte l'entreprise par téléphone ou par e-mail.
 paper-lix-lox/
 ├── index.html              ← GÉNÉRÉ — ne pas éditer à la main
 ├── build.mjs                  le générateur
+├── verifier.mjs               contrôles avant publication
 ├── serve.mjs                  petit serveur local de développement
+├── .github/workflows/
+│   └── deploiement.yml        génère et publie à chaque poussée sur main
 ├── data/
 │   ├── site.mjs               coordonnées, conditions, libellés des 3 langues
 │   └── products.mjs           les fiches produits — le fichier à éditer
@@ -239,9 +242,9 @@ sont dans `data/site.mjs`, objet `site` et objet `ui`.
 
 ## Publier
 
-Le catalogue est servi par GitHub Pages depuis la branche `main`, à la racine.
-Le fichier `.nojekyll` empêche GitHub de retraiter les dossiers commençant par
-un underscore.
+La publication est automatique : à chaque poussée sur `main`, le workflow
+`.github/workflows/deploiement.yml` régénère le catalogue depuis les données,
+le vérifie, puis le déploie sur GitHub Pages.
 
 ```bash
 git add -A
@@ -249,8 +252,36 @@ git commit -m "Mise à jour du catalogue"
 git push
 ```
 
-Le déploiement prend une à deux minutes. Penser à **vider le cache** du
-navigateur pour vérifier (ou ouvrir en navigation privée).
+Le déploiement prend une à deux minutes. Son avancement se suit dans l'onglet
+**Actions** du dépôt. Penser à **vider le cache** du navigateur pour vérifier
+(ou ouvrir en navigation privée).
+
+### Pourquoi le site est régénéré en ligne plutôt que simplement copié
+
+Parce qu'un prix modifié dans `data/products.mjs` sans `node build.mjs` en
+local donnerait un site en ligne qui affiche encore l'ancien. Le workflow
+relance le générateur : le site publié ne peut pas se désynchroniser des
+données.
+
+Le déploiement est bloqué si une vérification échoue — image manquante,
+langue incomplète, chemin absolu. Mieux vaut garder l'ancienne version en
+ligne qu'en publier une cassée.
+
+Seuls les fichiers servis au visiteur sont déployés : `index.html`, `assets/`,
+`robots.txt`, `sitemap.xml`, `.nojekyll`. Le générateur, les données et la
+documentation restent dans le dépôt sans être publiés.
+
+### Vérifier avant de pousser
+
+```bash
+node build.mjs && node verifier.mjs
+```
+
+`verifier.mjs` contrôle que tous les chemins sont relatifs (le site vit dans
+un sous-répertoire, `/paper-lix-lox/`), que chaque ressource référencée existe
+à la casse près (le disque local ne distingue pas les majuscules, le serveur
+de GitHub si), que les trois paquets de langue sont complets, et qu'aucune
+mention du fournisseur ne part en ligne.
 
 ### Ce qu'il ne faut pas faire
 
