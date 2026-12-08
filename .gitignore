@@ -1,0 +1,4 @@
+# Outils locaux, non publiés
+.claude/
+.DS_Store
+node_modules/

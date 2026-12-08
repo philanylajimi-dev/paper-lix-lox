@@ -1,0 +1,1219 @@
+/**
+ * PAPER LIX LOX — catalogue professionnel papier, hygiène et essuyage.
+ *
+ * Le catalogue reprend tel quel le système du catalogue AF LIX LOX
+ * (philanylajimi-dev.github.io/af-lix-lox-catalogue) : mêmes jetons de
+ * couleur, même trio typographique, même échelle d'espacement, même refus
+ * des arrondis et des ombres portées. La hiérarchie vient des filets, des
+ * surfaces et des blancs — jamais d'un effet.
+ *
+ * Ce qui change : il n'y a plus de nuancier ni de panier, mais quatre fiches
+ * à documenter en profondeur. Le parti pris est donc celui du dossier
+ * technique relié : chaque produit occupe une double page — la photographie
+ * d'un côté, l'identité commerciale de l'autre — puis déroule ses tableaux.
+ * Le sens de lecture s'inverse d'une fiche à l'autre et la surface alterne
+ * entre blanc et crème : quatre fiches successives sur le même gabarit
+ * donneraient un catalogue de gabarit, pas un catalogue de produits.
+ *
+ * L'orange de marque ne sert qu'à deux choses : les prix et les repères de
+ * section. Partout ailleurs, il serait du décor.
+ *
+ * Sommaire
+ *   1. Jetons             7. Fiches produits    13. Pied de page
+ *   2. Socle              8. Prix               14. Retour en haut
+ *   3. Utilitaires        9. Repères et atouts  15. Mouvement
+ *   4. En-tête           10. Panneaux dépliables 16. Impression
+ *   5. Ouverture         11. Tableaux techniques
+ *   6. Livraison         12. Contact
+ */
+
+/* ------------------------------------------------------------------ *
+ * 0. Polices — Jost, Cormorant Garamond et IBM Plex Mono, hébergées
+ *    localement. Déclarées ici plutôt qu'importées : un @import oblige
+ *    le navigateur à charger cette feuille, la lire, puis en demander
+ *    une seconde — deux allers-retours avant le premier texte affiché.
+ *    Généré par build.mjs à partir de assets/fonts/.
+ * ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/ibm-plex-mono-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/jost-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/jost-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/jost-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/jost-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ------------------------------------------------------------------ *
+ * 1. Jetons — repris sans modification du catalogue AF LIX LOX
+ * ------------------------------------------------------------------ */
+
+:root {
+  --encre: #171514;
+  --encre-70: #5c5651;
+  /* Mesurés sur crème (#fafaf8), la surface la plus claire du catalogue :
+     4,7:1 pour le gris, 4,7:1 pour le cuivre. */
+  --encre-50: #767068;
+
+  --orange: #ed802d;
+  /* L'orange de marque plafonne à 2,7:1 sur blanc : illisible en petit corps.
+     Tout texte orange sur fond clair prend la variante cuivrée. */
+  --orange-txt: #af5a0e;
+  /* Sur orange pâle, le cuivre de marque ne tient que 4,1:1 : le libellé du
+     minimum d'achat, en 11 px, prend un cran plus sombre (5,6:1). */
+  --orange-fonce: #8f4a0a;
+  --orange-pale: #fbe9d9;
+
+  --blanc: #ffffff;
+  --creme: #fafaf8;
+  --gris: #f5f5f5;
+  --ligne: #e7e3dd;
+  --ligne-forte: #d3cdc5;
+
+  --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ui: 'Jost', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Une seule échelle d'espacement, tenue d'un bout à l'autre. */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --e8: 4.5rem;
+
+  --gouttiere: clamp(1.125rem, 4vw, 2.5rem);
+  --wrap: 74rem;
+  --section-y: clamp(3rem, 7vw, 5.5rem);
+
+  --ease: cubic-bezier(0.22, 0.68, 0.24, 1);
+  --duree: 260ms;
+
+  /* Hauteur réelle de l'en-tête collant ; le script la remesure. */
+  --barre: 4.25rem;
+
+  /* Catalogue de marque : pas de variante sombre automatique. */
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------------ *
+ * 2. Socle
+ * ------------------------------------------------------------------ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--barre) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--encre);
+  font-family: var(--ui);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Aucun débordement horizontal possible, quelle que soit la langue. */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+li { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+table { border-collapse: collapse; width: 100%; }
+
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--orange-txt);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ *
+ * 3. Utilitaires
+ * ------------------------------------------------------------------ */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
+.u-lecteur {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saut {
+  position: fixed;
+  top: var(--e2); left: var(--e2);
+  z-index: 100;
+  padding: var(--e2) var(--e4);
+  background: var(--encre);
+  color: var(--blanc);
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+}
+.saut:focus { transform: none; }
+
+.kicker {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--encre-50);
+}
+.kicker--orange { color: var(--orange); }
+
+/* Les chiffres sont la typographie principale d'un catalogue de prix :
+   ils s'alignent en colonne et se comparent d'un coup d'œil. */
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------------ *
+ * 4. En-tête
+ * ------------------------------------------------------------------ */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.entete__haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  min-height: 4.25rem;
+  padding-block: var(--e3);
+}
+
+/* Sur téléphone, le nom du catalogue ne tient pas à côté du logo sans
+   bousculer le sélecteur de langue : il se range dessous, en plaque, la
+   maison au-dessus et la collection en dessous. Au-delà de 30rem, les deux
+   reviennent sur une ligne, séparés par un filet. */
+.entete__marque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.1875rem;
+  min-width: 0;
+  /* Le logo ramène en haut de page : il doit se viser au pouce. */
+  min-height: 2.75rem;
+}
+
+@media (min-width: 30rem) {
+  .entete__marque {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--e4);
+  }
+}
+
+.entete__logo {
+  width: auto;
+  height: clamp(1.625rem, 4.4vw, 2.25rem);
+  flex: none;
+}
+
+/* Le nom du catalogue se tient à côté du logo de l'entreprise, séparé par
+   un filet vertical : AF LIX LOX est la maison, PAPER LIX LOX la collection.
+   Les deux ne doivent jamais se lire comme un seul bloc. */
+.entete__nom {
+  position: relative;
+  font-family: var(--ui);
+  font-size: clamp(0.625rem, 1.9vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--encre-70);
+  white-space: nowrap;
+}
+
+@media (min-width: 30rem) {
+  .entete__nom { padding-left: var(--e4); }
+  .entete__nom::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 50%;
+    width: 1px; height: 1.5em;
+    background: var(--ligne-forte);
+    transform: translateY(-50%);
+  }
+}
+
+/* Sélecteur de langue : trois codes de deux lettres, un seul filet autour.
+   C'est le seul élément interactif de l'en-tête — il n'a pas besoin de
+   s'annoncer davantage. */
+.langues {
+  display: flex;
+  flex: none;
+  border: 1px solid var(--ligne-forte);
+}
+
+.langue {
+  /* Trois boutons de deux lettres : c'est la surface tactile qui décide de
+     leur taille, pas la longueur du mot. 44 px de haut, même à 320 px. */
+  min-height: 2.625rem;
+  padding: 0.375rem 0.6875rem;
+  background: var(--blanc);
+  border: 0;
+  border-left: 1px solid var(--ligne);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--encre-50);
+  cursor: pointer;
+  transition: background var(--duree) var(--ease), color var(--duree) var(--ease);
+}
+.langue:first-child { border-left: 0; }
+.langue:hover { background: var(--gris); color: var(--encre); }
+.langue[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--blanc);
+}
+
+@media (min-width: 30rem) {
+  .langue { padding: 0.375rem 0.8125rem; font-size: 0.8125rem; }
+}
+
+/* ------------------------------------------------------------------ *
+ * 5. Ouverture
+ * ------------------------------------------------------------------ */
+
+/* La bande sombre reste courte : sur téléphone, le premier produit doit
+   apparaître après un seul mouvement de pouce. Elle dit qui parle, à qui,
+   et à quelles conditions — rien de plus. */
+.ouverture {
+  padding-block: clamp(2.25rem, 5.5vw, 3.5rem) clamp(2rem, 5vw, 3rem);
+  background: var(--encre);
+  color: var(--blanc);
+}
+
+.ouverture__grille {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, var(--e7));
+}
+
+@media (min-width: 58rem) {
+  .ouverture__grille {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--e8);
+  }
+}
+
+.ouverture__titre {
+  margin-top: var(--e4);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  /* La coupure est posée à la main dans le contenu, après la virgule :
+     `balance` redistribuerait les deux temps de la phrase. */
+  text-wrap: pretty;
+}
+.ouverture__titre span { display: block; }
+
+.ouverture__lede {
+  max-width: 48ch;
+  font-size: clamp(0.9375rem, 1.7vw, 1.0625rem);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.76);
+}
+
+@media (min-width: 58rem) {
+  .ouverture__lede { padding-bottom: 0.375rem; }
+}
+
+.ouverture__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2) var(--e3);
+  margin-top: clamp(1.25rem, 3vw, var(--e5));
+  padding-top: var(--e4);
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.52);
+}
+.ouverture__sep {
+  width: 1.5rem; height: 1px;
+  background: rgb(255 255 255 / 0.3);
+  flex: none;
+}
+/* Repliées sur deux lignes, les trois mentions laissaient un filet orphelin
+   en fin de ligne. En dessous, l'espacement suffit à les séparer. */
+@media (max-width: 34rem) {
+  .ouverture__sep { display: none; }
+  .ouverture__meta { gap: var(--e2) var(--e5); }
+}
+
+/* ------------------------------------------------------------------ *
+ * 6. Livraison
+ * ------------------------------------------------------------------ */
+
+/* L'argument commercial est unique : il occupe donc une bande à lui seul,
+   en orange plein, entre la bande sombre et les produits. Impossible de la
+   manquer, impossible de la confondre avec une promotion — elle n'annonce
+   ni remise ni condition. */
+.livraison {
+  background: var(--orange);
+  color: var(--encre);
+}
+
+.livraison__corps {
+  display: flex;
+  align-items: start;
+  gap: var(--e4);
+  padding-block: clamp(1rem, 2.6vw, 1.375rem);
+}
+
+.livraison__icone {
+  flex: none;
+  width: 1.75rem; height: 1.75rem;
+  margin-top: -0.0625rem;
+}
+
+.livraison__t {
+  font-family: var(--ui);
+  font-size: clamp(0.9375rem, 2.1vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.3;
+}
+
+.livraison__d {
+  margin-top: var(--e1);
+  font-size: clamp(0.8125rem, 1.5vw, 0.875rem);
+  line-height: 1.45;
+  color: rgb(23 21 20 / 0.85);
+  max-width: 62ch;
+}
+
+/* ------------------------------------------------------------------ *
+ * 7. Sections et fiches produits
+ * ------------------------------------------------------------------ */
+
+.section { padding-block: var(--section-y); }
+
+.tete {
+  max-width: 44rem;
+  margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.tete__num {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--orange-txt);
+}
+
+.tete__titre {
+  margin-top: var(--e2);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.tete__intro {
+  margin-top: var(--e3);
+  max-width: 56ch;
+  color: var(--encre-70);
+}
+
+.produits {
+  display: grid;
+  gap: 0;
+}
+
+/* Chaque fiche est une bande pleine largeur séparée par un filet. Une fiche
+   sur deux prend la surface crème : sans cette alternance, quatre fiches
+   d'affilée se liraient comme une seule liste. */
+.produit {
+  padding-block: clamp(2.5rem, 6vw, var(--e8));
+  border-top: 1px solid var(--ligne);
+}
+.produit:first-child { border-top: 0; padding-top: 0; }
+.produit--alt { background: var(--creme); }
+/* La surface crème doit aller d'un bord à l'autre de l'écran : on l'étire
+   hors de la gouttière du conteneur. */
+.produit--alt {
+  margin-inline: calc(var(--gouttiere) * -1);
+  padding-inline: var(--gouttiere);
+  border-top-color: var(--ligne-forte);
+}
+
+.produit__haut {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, var(--e7));
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .produit__haut {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, var(--e8));
+  }
+  /* Le sens de lecture s'inverse une fiche sur deux. La photographie passe
+     à droite, l'identité à gauche : la page respire autrement sans que rien
+     ne change dans l'ordre du document. */
+  .produit--inverse .produit__visuel { order: 2; }
+}
+
+/* --- Photographie ------------------------------------------------- */
+
+/* Les quatre photographies n'ont ni le même cadrage ni le même rapport —
+   l'une est verticale, trois sont horizontales. On ne les recadre pas : on
+   leur donne le même cadre, le même fond et le même retrait, et chacune s'y
+   inscrit entière. C'est le conteneur qui harmonise, pas la retouche. */
+.produit__visuel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: clamp(var(--e4), 3.2vw, var(--e6));
+  background: var(--blanc);
+  border: 1px solid var(--ligne);
+}
+.produit--alt .produit__visuel { border-color: var(--ligne-forte); }
+
+.produit__visuel img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* La référence est posée dans l'angle du cadre, en chiffres monospace :
+   c'est la planche de catalogue, pas l'étiquette produit. */
+.produit__code {
+  position: absolute;
+  top: 0; left: 0;
+  padding: 0.3125rem 0.625rem;
+  background: var(--encre);
+  color: var(--blanc);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* --- Colonne d'identité ------------------------------------------- */
+
+.produit__ident { min-width: 0; }
+
+.produit__sur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e2) var(--e3);
+  padding-bottom: var(--e3);
+  border-bottom: 1px solid var(--ligne);
+}
+.produit--alt .produit__sur { border-bottom-color: var(--ligne-forte); }
+
+.produit__num {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--orange-txt);
+}
+
+.produit__gamme {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--encre-50);
+}
+
+.produit__nom {
+  margin-top: var(--e4);
+  font-size: clamp(1.625rem, 3.4vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.produit__tagline {
+  margin-top: var(--e3);
+  max-width: 48ch;
+  font-size: clamp(0.9375rem, 1.6vw, 1.0625rem);
+  line-height: 1.45;
+  color: var(--encre-70);
+}
+
+/* ------------------------------------------------------------------ *
+ * 8. Prix
+ * ------------------------------------------------------------------ */
+
+/* Le prix est l'information qu'on vient chercher : il occupe un bloc à lui,
+   détaché par un filet, et les mentions qui le qualifient — prix indicatif,
+   contenu du carton, minimum d'achat — se rangent dessous par ordre
+   d'importance décroissante. Rien ne doit laisser croire qu'on peut
+   commander une unité quand le minimum est de cinq cartons. */
+.tarif {
+  margin-top: clamp(1.25rem, 3vw, var(--e5));
+  padding-top: var(--e4);
+  border-top: 1px solid var(--ligne);
+}
+.produit--alt .tarif { border-top-color: var(--ligne-forte); }
+
+.prix {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1875rem 0.375rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--orange-txt);
+}
+.prix__v {
+  font-size: clamp(1.75rem, 4vw, 2.125rem);
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.prix__c { font-size: 0.8125em; }
+/* En monospace, la virgule occupe une chasse pleine et creuse un trou au
+   milieu du prix. On lui reprend l'espace qu'elle ne remplit pas. */
+.prix__sep { margin-inline: -0.22em -0.1em; }
+/* « CHF » est un mot de trois lettres, pas un signe : un cran plus petit que
+   le nombre, légèrement espacé, il se lit comme une unité. */
+.prix__d { font-size: 1rem; letter-spacing: 0.03em; }
+.prix__ht {
+  font-family: var(--ui);
+  /* La mention hors taxes engage le prix : elle reste lisible, jamais sous
+     11 px. Pas de capitalisation forcée — « exkl. MwSt. » s'écrit ainsi en
+     allemand, et le catalogue ne corrige pas l'orthographe d'une langue
+     pour satisfaire une règle graphique. */
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--encre-50);
+  white-space: nowrap;
+}
+.prix__unite {
+  font-family: var(--ui);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--encre-70);
+}
+
+.prix__notes {
+  margin-top: var(--e3);
+  display: grid;
+  gap: var(--e1);
+}
+.prix__notes li {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--encre-70);
+}
+
+/* Le minimum d'achat est une condition de vente, pas une note de bas de
+   page : il prend un fond, un filet et la même graisse que le prix. */
+.moq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e1) var(--e3);
+  margin-top: var(--e4);
+  padding: 0.625rem 0.875rem;
+  background: var(--orange-pale);
+  border-left: 2px solid var(--orange);
+}
+.moq__l {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange-fonce);
+}
+.moq__v {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--encre);
+}
+
+.tva {
+  margin-top: var(--e3);
+  font-size: 0.75rem;
+  color: var(--encre-50);
+}
+
+/* ------------------------------------------------------------------ *
+ * 9. Repères, description et atouts
+ * ------------------------------------------------------------------ */
+
+/* Cinq faits, cinq cadres : composition, plis, contenu, format, finition.
+   C'est ce qu'un acheteur professionnel vérifie avant de lire une ligne de
+   description. Ils restent visibles sans aucune interaction. */
+.reperes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  margin-top: clamp(1.25rem, 3vw, var(--e5));
+}
+
+.repere {
+  padding: 0.3125rem 0.625rem;
+  background: var(--blanc);
+  border: 1px solid var(--ligne-forte);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--encre-70);
+}
+.produit--alt .repere { background: var(--blanc); }
+
+/* --- Corps de la fiche -------------------------------------------- */
+
+.produit__corps {
+  margin-top: clamp(2rem, 4.5vw, var(--e7));
+}
+
+@media (min-width: 62rem) {
+  .produit__corps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+    gap: clamp(2rem, 4vw, var(--e7));
+    align-items: start;
+  }
+}
+
+.texte {
+  display: grid;
+  gap: var(--e4);
+  max-width: 68ch;
+}
+.texte p {
+  font-size: clamp(0.9375rem, 1.5vw, 1rem);
+  line-height: 1.62;
+  color: var(--encre-70);
+}
+/* La première phrase de la fiche porte le produit : elle se lit en encre
+   pleine, les suivantes en gris. */
+.texte p:first-child { color: var(--encre); }
+
+.bloc__t {
+  font-family: var(--ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--encre-50);
+  padding-bottom: var(--e2);
+  border-bottom: 1px solid var(--ligne);
+}
+.produit--alt .bloc__t { border-bottom-color: var(--ligne-forte); }
+
+.atouts { margin-top: var(--e4); }
+@media (min-width: 62rem) { .atouts { margin-top: 0; } }
+
+.atouts ul { margin-top: var(--e3); display: grid; gap: var(--e3); }
+
+.atouts li {
+  position: relative;
+  padding-left: var(--e5);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--encre-70);
+}
+/* Un filet court en guise de puce : la même grammaire que le reste. */
+.atouts li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.6875em;
+  width: 0.75rem; height: 1px;
+  background: var(--orange);
+}
+
+/* Les notes de prudence — version sous notre emballage, produit non
+   stérile — ne se cachent pas dans un dépliant : elles restent lisibles. */
+.note {
+  margin-top: var(--e5);
+  padding: var(--e4);
+  background: var(--gris);
+  border-left: 2px solid var(--ligne-forte);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--encre-70);
+}
+.produit--alt .note { background: var(--blanc); }
+
+/* ------------------------------------------------------------------ *
+ * 10. Panneaux dépliables
+ * ------------------------------------------------------------------ */
+
+/* Tout ce qui relève du dossier technique se déplie : la fiche garde sa
+   respiration et l'acheteur qui veut le détail l'obtient en un geste. */
+.details {
+  margin-top: clamp(1.75rem, 4vw, var(--e6));
+  border-top: 1px solid var(--ligne);
+}
+.produit--alt .details { border-top-color: var(--ligne-forte); }
+
+.detail { border-bottom: 1px solid var(--ligne); }
+.produit--alt .detail { border-bottom-color: var(--ligne-forte); }
+
+.detail__tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  padding-block: 0.9375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--duree) var(--ease);
+}
+.detail__tete::-webkit-details-marker { display: none; }
+.detail__tete:hover { color: var(--orange-txt); }
+
+/* Un simple signe plus, qui devient moins : pas de chevron pivotant, qui
+   ferait un mouvement de trop dans une page qui en compte déjà peu. */
+.detail__tete::after {
+  content: "";
+  flex: none;
+  position: relative;
+  width: 0.75rem; height: 0.75rem;
+  background:
+    linear-gradient(var(--encre-50), var(--encre-50)) center / 100% 1px no-repeat,
+    linear-gradient(var(--encre-50), var(--encre-50)) center / 1px 100% no-repeat;
+  transition: transform var(--duree) var(--ease);
+}
+.detail[open] > .detail__tete::after {
+  background:
+    linear-gradient(var(--orange-txt), var(--orange-txt)) center / 100% 1px no-repeat;
+  transform: rotate(180deg);
+}
+
+.detail__corps {
+  padding-bottom: var(--e5);
+  animation: deplier var(--duree) var(--ease);
+}
+
+@keyframes deplier {
+  from { opacity: 0; transform: translateY(-0.25rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------------ *
+ * 11. Tableaux techniques
+ * ------------------------------------------------------------------ */
+
+/* Une liste de définitions plutôt qu'un tableau : à 320 px, un tableau à
+   deux colonnes casse ou déborde, une liste se replie proprement. */
+.fiche {
+  display: grid;
+  gap: 0;
+}
+
+.fiche > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e1);
+  padding-block: 0.625rem;
+  border-top: 1px dotted var(--ligne-forte);
+}
+.fiche > div:first-child { border-top: 0; padding-top: 0; }
+
+@media (min-width: 34rem) {
+  .fiche > div {
+    grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--e4);
+    align-items: baseline;
+  }
+}
+
+.fiche dt {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--encre-50);
+}
+
+.fiche dd {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--encre);
+}
+/* Les valeurs purement numériques passent en monospace : elles s'alignent
+   d'une ligne à l'autre et d'un produit à l'autre. */
+.fiche dd.num { font-size: 0.8125rem; letter-spacing: 0.01em; }
+
+/* --- Secteurs et certifications ----------------------------------- */
+
+.liste-fine {
+  display: grid;
+  gap: var(--e2);
+}
+@media (min-width: 40rem) {
+  .liste-fine--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2) var(--e5); }
+}
+
+.liste-fine li {
+  position: relative;
+  padding-left: var(--e4);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--encre-70);
+}
+.liste-fine li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.65em;
+  width: 0.375rem; height: 1px;
+  background: var(--ligne-forte);
+}
+
+/* Ce que le fabricant ne communique pas est une information en soi : on
+   l'annonce plutôt que de combler le vide par une valeur inventée. */
+.absent {
+  margin-top: var(--e4);
+  padding-top: var(--e3);
+  border-top: 1px dotted var(--ligne-forte);
+}
+.absent__t {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--encre-50);
+}
+.absent ul { margin-top: var(--e2); }
+.absent li {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--encre-50);
+}
+.absent li::before { background: var(--ligne); }
+
+/* ------------------------------------------------------------------ *
+ * 12. Contact
+ * ------------------------------------------------------------------ */
+
+.contact { background: var(--creme); border-top: 1px solid var(--ligne-forte); }
+
+.contact__grille {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, var(--e7));
+}
+@media (min-width: 54rem) {
+  .contact__grille {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: var(--e8);
+    align-items: start;
+  }
+}
+
+.contact__intro {
+  margin-top: var(--e4);
+  max-width: 52ch;
+  color: var(--encre-70);
+}
+
+.contact__cartes { display: grid; gap: var(--e4); }
+
+/* Deux cartes tactiles, pleine largeur : sur téléphone, appeler ou écrire
+   doit se faire sans viser. */
+.carte-contact {
+  display: block;
+  padding: var(--e5);
+  background: var(--blanc);
+  border: 1px solid var(--ligne-forte);
+  transition: border-color var(--duree) var(--ease), background var(--duree) var(--ease);
+}
+.carte-contact:hover { border-color: var(--encre); }
+
+.carte-contact__l {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--encre-50);
+}
+
+.carte-contact__v {
+  display: block;
+  margin-top: var(--e2);
+  font-family: var(--mono);
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--encre);
+  /* Une adresse e-mail ne doit jamais déborder : elle se coupe plutôt. */
+  overflow-wrap: anywhere;
+}
+.carte-contact:hover .carte-contact__v { color: var(--orange-txt); }
+
+.contact__conditions {
+  padding: var(--e4) var(--e5);
+  border: 1px dashed var(--ligne-forte);
+}
+.contact__conditions .carte-contact__l { color: var(--encre-50); }
+.contact__conditions p {
+  margin-top: var(--e2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--encre-70);
+}
+
+/* ------------------------------------------------------------------ *
+ * 13. Pied de page
+ * ------------------------------------------------------------------ */
+
+.pied {
+  padding-block: clamp(2.75rem, 6vw, 4rem) clamp(1.5rem, 3vw, 2rem);
+  background: var(--encre);
+  color: rgb(255 255 255 / 0.68);
+  font-size: 0.875rem;
+}
+
+.pied__grille {
+  display: grid;
+  gap: var(--e6);
+}
+@media (min-width: 48rem) {
+  .pied__grille { grid-template-columns: 1.2fr 1fr 1fr; gap: var(--e7); }
+}
+
+.pied__marque img {
+  width: auto;
+  height: 2.5rem;
+  margin-bottom: var(--e4);
+}
+
+.pied__nom {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blanc);
+}
+
+.pied__d {
+  margin-top: var(--e2);
+  max-width: 34ch;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.pied__col h2 {
+  font-family: var(--ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blanc);
+  margin-bottom: var(--e3);
+}
+.pied__col p + p { margin-top: 0; }
+/* Téléphone et courriel sont aussi actionnables depuis le pied : ils y
+   prennent la même hauteur de cible que partout ailleurs. */
+.pied__col a {
+  display: inline-block;
+  padding-block: 0.4375rem;
+  transition: color var(--duree) var(--ease);
+  overflow-wrap: anywhere;
+}
+.pied__col a:hover { color: var(--orange); }
+
+.pied__bas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2) var(--e5);
+  margin-top: clamp(2rem, 5vw, var(--e7));
+  padding-top: var(--e4);
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: rgb(255 255 255 / 0.52);
+}
+.pied__credit { font-family: var(--ui); max-width: 60ch; }
+
+/* ------------------------------------------------------------------ *
+ * 14. Retour en haut
+ * ------------------------------------------------------------------ */
+
+/* Sur téléphone, un bouton flottant recouvrirait le contenu d'une fiche
+   sans rien apporter : il n'apparaît qu'à partir de la tablette. */
+.haut-page { display: none; }
+
+@media (min-width: 48rem) {
+  .haut-page:not([hidden]) {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    right: var(--e4);
+    bottom: var(--e4);
+    z-index: 30;
+    width: 2.75rem; height: 2.75rem;
+    background: var(--blanc);
+    border: 1px solid var(--ligne-forte);
+    color: var(--encre);
+    cursor: pointer;
+    transition: background var(--duree) var(--ease), border-color var(--duree) var(--ease);
+  }
+  .haut-page:hover { background: var(--gris); border-color: var(--encre); }
+}
+
+/* ------------------------------------------------------------------ *
+ * 15. Mouvement
+ * ------------------------------------------------------------------ */
+
+/* Une seule animation dans tout le catalogue : les fiches montent de trois
+   quarts de rem en apparaissant. Rien d'autre ne bouge — un catalogue se
+   consulte, il ne se regarde pas. */
+.js-paraitre { opacity: 0; transform: translateY(0.75rem); }
+.js-paraitre.est-la {
+  opacity: 1;
+  transform: none;
+  transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+}
+
+/* Changement de langue : le contenu se substitue sous un fondu court. Plus
+   long, il donnerait l'impression d'un rechargement de page. */
+.en-bascule main { opacity: 0.4; transition: opacity 140ms var(--ease); }
+main { transition: opacity 220ms var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js-paraitre { opacity: 1; transform: none; }
+  .en-bascule main { opacity: 1; }
+}
+
+/* ------------------------------------------------------------------ *
+ * 16. Impression — un acheteur imprime volontiers sa fiche tarifaire.
+ * ------------------------------------------------------------------ */
+
+@media print {
+  .entete, .haut-page, .saut { display: none !important; }
+
+  body { font-size: 10.5pt; }
+  .ouverture, .pied, .livraison { background: #fff !important; color: #000 !important; }
+  /* La version claire du logo s'imprimerait en blanc sur blanc. */
+  .pied__marque img { filter: invert(1) grayscale(1); }
+  .ouverture__lede, .livraison__d, .pied__d { color: #333 !important; }
+  .ouverture__meta, .pied__bas { border-color: #ccc !important; color: #555 !important; }
+  .livraison { border-block: 1pt solid #000; }
+  .tete__num, .produit__num, .prix { color: #000 !important; }
+  .moq { background: #f2f2f2 !important; border-left-color: #000 !important; }
+  .produit--alt { background: #fff !important; }
+  .produit { break-inside: avoid; page-break-inside: avoid; }
+  .detail__corps { display: block !important; }
+  .detail__tete::after { display: none; }
+  .section { padding-block: 1rem; }
+}
