@@ -287,7 +287,7 @@ function renderPage(model) {
         '@type': 'Organization',
         name: site.company,
         url: canonical,
-        logo: canonical + 'assets/images/aflixlox-logo.webp',
+        logo: canonical + 'assets/images/logo-af-lix-lox.webp',
         telephone: site.phone,
         email: site.email,
         areaServed: { '@type': 'Country', name: 'Schweiz / Suisse / Svizzera' },
@@ -318,7 +318,7 @@ function renderPage(model) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.metaTitle)}</title>
 <meta name="description" content="${esc(t.metaDescription)}">
-<meta name="theme-color" content="#171514">
+<meta name="theme-color" content="#00435d">
 <link rel="canonical" href="${canonical}">
 
 <meta property="og:type" content="website">
@@ -333,9 +333,8 @@ function renderPage(model) {
 <meta property="og:image:alt" content="${esc(site.catalogue)} — ${esc(t.heroKicker)}">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/images/aflixlox-icone.png" sizes="512x512">
-<link rel="apple-touch-icon" href="assets/images/aflixlox-icone.png">
+<link rel="icon" href="assets/images/icone-af-lix-lox.png" sizes="512x512">
+<link rel="apple-touch-icon" href="assets/images/icone-af-lix-lox.png">
 
 <link rel="preload" href="assets/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-600-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -349,8 +348,8 @@ function renderPage(model) {
 <header class="entete">
   <div class="wrap entete__haut">
     <a class="entete__marque" href="#haut" aria-label="${esc(site.company)} — ${esc(site.catalogue)}">
-      <img class="entete__logo" src="assets/images/aflixlox-logo.webp"
-           alt="${esc(site.company)}" width="420" height="91" fetchpriority="high">
+      <img class="entete__logo" src="assets/images/logo-af-lix-lox.webp"
+           alt="${esc(site.company)} — gamme professionnelle" width="1000" height="255" fetchpriority="high">
       <span class="entete__nom" data-i18n="catalogueNom">${esc(site.catalogue)}</span>
     </a>
 
@@ -449,8 +448,8 @@ function renderPage(model) {
   <div class="wrap">
     <div class="pied__grille">
       <div class="pied__marque">
-        <img src="assets/images/aflixlox-logo-blanc.webp" alt="${esc(site.company)}"
-             width="420" height="91" loading="lazy" decoding="async">
+        <img src="assets/images/logo-af-lix-lox-blanc.webp" alt="${esc(site.company)} — gamme professionnelle"
+             width="1000" height="255" loading="lazy" decoding="async">
         <p class="pied__nom">${esc(site.catalogue)}</p>
         <p class="pied__d" data-i18n="footerCompanyLine">${esc(t.footerCompanyLine)}</p>
       </div>

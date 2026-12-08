@@ -323,7 +323,7 @@ table { border-collapse: collapse; width: 100%; }
 
 .entete__logo {
   width: auto;
-  height: clamp(1.625rem, 4.4vw, 2.25rem);
+  height: clamp(2.125rem, 5.6vw, 2.875rem);
   flex: none;
 }
 
@@ -1047,7 +1047,8 @@ table { border-collapse: collapse; width: 100%; }
 
 .pied__marque img {
   width: auto;
-  height: 2.5rem;
+  /* Au pied, la place ne manque pas : la mention y est franchement lisible. */
+  height: clamp(2.75rem, 7vw, 3.5rem);
   margin-bottom: var(--e4);
 }
 
