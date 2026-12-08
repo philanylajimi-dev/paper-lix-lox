@@ -111,7 +111,7 @@ export const ui = {
     footerCompanyLine: 'Distribution professionnelle de produits papier, hygiène et essuyage en Suisse.',
     footerRights: 'Tous droits réservés.',
     footerPhotoCredit:
-      'Photographies des références WALL0491, PERE0012 et WALL085 : Realcarta S.r.l., fabricant.',
+      'Photographies des produits fournies par le fabricant.',
     backToTop: 'Revenir en haut de page',
   },
 
@@ -199,7 +199,7 @@ export const ui = {
     footerCompanyLine: 'Professioneller Vertrieb von Papier-, Hygiene- und Wischprodukten in der Schweiz.',
     footerRights: 'Alle Rechte vorbehalten.',
     footerPhotoCredit:
-      'Fotografien der Referenzen WALL0491, PERE0012 und WALL085: Realcarta S.r.l., Hersteller.',
+      'Produktfotografien vom Hersteller zur Verfügung gestellt.',
     backToTop: 'Zurück nach oben',
   },
 
@@ -287,7 +287,7 @@ export const ui = {
     footerCompanyLine: 'Distribuzione professionale di prodotti in carta, igiene e asciugatura in Svizzera.',
     footerRights: 'Tutti i diritti riservati.',
     footerPhotoCredit:
-      'Fotografie delle referenze WALL0491, PERE0012 e WALL085: Realcarta S.r.l., produttore.',
+      'Fotografie dei prodotti fornite dal produttore.',
     backToTop: 'Torna in cima',
   },
 };

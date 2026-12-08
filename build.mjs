@@ -369,7 +369,7 @@ function renderPage(model) {
   <section class="ouverture" aria-labelledby="t-ouverture">
     <div class="wrap ouverture__grille">
       <div>
-        <p class="kicker kicker--orange" data-i18n="heroKicker">${esc(t.heroKicker)}</p>
+        <p class="kicker kicker--clair" data-i18n="heroKicker">${esc(t.heroKicker)}</p>
         <h1 class="ouverture__titre" id="t-ouverture" data-i18n-lines="heroTitle">${t.heroTitle
           .split('\n')
           .map((l) => `<span>${esc(l)}</span>`)

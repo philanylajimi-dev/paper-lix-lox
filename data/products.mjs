@@ -184,7 +184,7 @@ export const products = [
       { k: 'sheetsPerRoll', v: { fr: '{sheets}, prédécoupées', de: '{sheets}, vorgestanzt', it: '{sheets}, prefustellati' } },
       { k: 'sheetSize', v: '{sheetSize}' },
       { k: 'ref', v: 'AFL135' },
-      { k: 'sourceRef', v: { fr: 'WALL135 (gamme Paper Wall)', de: 'WALL135 (Linie Paper Wall)', it: 'WALL135 (linea Paper Wall)' } },
+      { k: 'sourceRef', v: 'WALL135' },
     ],
 
     pack: [
@@ -228,14 +228,14 @@ export const products = [
         name: 'Essuie-mains professionnels pliés en V',
         tagline:
           'Essuie-mains deux plis en pure cellulose gaufrée collée, pliage en V intercalé. Prélèvement feuille à feuille, adapté aux sanitaires à fort passage.',
-        brandLabel: 'Gamme',
-        brandValue: 'Paper Wall — Realcarta',
+        brandLabel: 'Usage',
+        brandValue: 'Sanitaires et hygiène des mains',
         priceUnit: '/ carton',
         priceNotes: ['Soit {pricePer1000} CHF HT les 1 000 feuilles, à titre indicatif.'],
         packaging: 'Carton de {packsPerCase} paquets · {sheetsPerCase} feuilles',
         moq: '{moqCases} cartons ({moqPacks} paquets, {moqSheets} feuilles) — {moqAmount} CHF HT',
         description: [
-          'Essuie-mains professionnel de la gamme Paper Wall, en pure cellulose deux plis gaufrés et collés. Le gaufrage en trame briquetée donne au papier son épaisseur et sa tenue à l’humide : une seule feuille suffit au séchage des mains.',
+          'Essuie-mains professionnel en pure cellulose, deux plis gaufrés et collés. Le gaufrage en trame briquetée donne au papier son épaisseur et sa tenue à l’humide : une seule feuille suffit au séchage des mains.',
           'Le pliage en V intercalé présente automatiquement la feuille suivante au prélèvement, ce qui limite la consommation et les contacts avec la pile. Format de la feuille : {sheetSize}, {sheetsPerPack} feuilles par paquet.',
           'Le paquet intègre le système de démarrage Easy Ply, une ouverture centrale et une ouverture latérale pour la recharge du distributeur, ainsi qu’un marquage de traçabilité individuel. Papier apte au contact alimentaire, certifié EU Ecolabel et PEFC.',
         ],
@@ -262,24 +262,24 @@ export const products = [
           'EU Ecolabel — licence {ecolabel}.',
           'PEFC — gestion forestière durable.',
           'Papier apte au contact alimentaire.',
-          'Fabriqué en Italie par Realcarta S.r.l., entreprise certifiée UNI EN ISO 9001.',
+          'Fabriqué en Italie par une entreprise certifiée UNI EN ISO 9001.',
         ],
         imageAlt:
-          'Carton Paper Wall orange et blanc des essuie-mains pliés en V, référence 0491, mentions 100 % pure cellulose, 2 plis, 20,5 × 21 cm, EU Ecolabel et PEFC.',
+          'Carton orange et blanc des essuie-mains pliés en V, référence 0491, mentions 100 % pure cellulose, 2 plis, 20,5 × 21 cm, EU Ecolabel et PEFC.',
       },
 
       de: {
         name: 'Papierhandtücher mit V-Falz',
         tagline:
           'Zweilagiges Papierhandtuch aus reinem Zellstoff, geprägt und verklebt, mit ineinandergelegtem V-Falz. Entnahme Blatt für Blatt, ausgelegt auf stark frequentierte Sanitärbereiche.',
-        brandLabel: 'Linie',
-        brandValue: 'Paper Wall — Realcarta',
+        brandLabel: 'Einsatz',
+        brandValue: 'Sanitärbereiche und Händehygiene',
         priceUnit: '/ Karton',
         priceNotes: ['Das entspricht {pricePer1000} CHF exkl. MwSt. pro 1 000 Blatt, als Richtwert.'],
         packaging: 'Karton mit {packsPerCase} Packungen · {sheetsPerCase} Blatt',
         moq: '{moqCases} Kartons ({moqPacks} Packungen, {moqSheets} Blatt) — {moqAmount} CHF exkl. MwSt.',
         description: [
-          'Professionelles Papierhandtuch der Linie Paper Wall, aus reinem Zellstoff, zweilagig, geprägt und verklebt. Die Prägung im Ziegelmuster verleiht dem Papier Dicke und Nassfestigkeit: Ein einziges Blatt genügt zum Händetrocknen.',
+          'Professionelles Papierhandtuch aus reinem Zellstoff, zweilagig, geprägt und verklebt. Die Prägung im Ziegelmuster verleiht dem Papier Dicke und Nassfestigkeit: Ein einziges Blatt genügt zum Händetrocknen.',
           'Der ineinandergelegte V-Falz bringt bei der Entnahme automatisch das nächste Blatt nach und begrenzt so Verbrauch und Kontakt mit dem Stapel. Blattformat: {sheetSize}, {sheetsPerPack} Blatt pro Packung.',
           'Die Packung verfügt über das Startsystem Easy Ply, eine zentrale und eine seitliche Öffnung zum Nachfüllen des Spenders sowie eine individuelle Rückverfolgbarkeitskennzeichnung. Papier für Lebensmittelkontakt geeignet, zertifiziert nach EU Ecolabel und PEFC.',
         ],
@@ -306,24 +306,24 @@ export const products = [
           'EU Ecolabel — Lizenz {ecolabel}.',
           'PEFC — nachhaltige Waldbewirtschaftung.',
           'Papier für Lebensmittelkontakt geeignet.',
-          'Hergestellt in Italien von Realcarta S.r.l., Unternehmen zertifiziert nach UNI EN ISO 9001.',
+          'Hergestellt in Italien von einem nach UNI EN ISO 9001 zertifizierten Unternehmen.',
         ],
         imageAlt:
-          'Orange-weisser Paper-Wall-Karton der Papierhandtücher mit V-Falz, Referenz 0491, Angaben 100 % reiner Zellstoff, 2 Lagen, 20,5 × 21 cm, EU Ecolabel und PEFC.',
+          'Orange-weisser Karton der Papierhandtücher mit V-Falz, Referenz 0491, Angaben 100 % reiner Zellstoff, 2 Lagen, 20,5 × 21 cm, EU Ecolabel und PEFC.',
       },
 
       it: {
         name: 'Asciugamani di carta piegati a V',
         tagline:
           'Asciugamani a due veli in pura cellulosa goffrata e incollata, con piegatura a V intercalata. Prelievo foglio per foglio, adatto ai servizi igienici ad alto traffico.',
-        brandLabel: 'Linea',
-        brandValue: 'Paper Wall — Realcarta',
+        brandLabel: 'Impiego',
+        brandValue: 'Servizi igienici e igiene delle mani',
         priceUnit: '/ cartone',
         priceNotes: ['Pari a {pricePer1000} CHF IVA esclusa ogni 1 000 fogli, a titolo indicativo.'],
         packaging: 'Cartone da {packsPerCase} confezioni · {sheetsPerCase} fogli',
         moq: '{moqCases} cartoni ({moqPacks} confezioni, {moqSheets} fogli) — {moqAmount} CHF IVA esclusa',
         description: [
-          'Asciugamani professionale della linea Paper Wall, in pura cellulosa a due veli goffrati e incollati. La goffratura a mattoncino conferisce alla carta spessore e tenuta a umido: un solo foglio basta ad asciugare le mani.',
+          'Asciugamani professionale in pura cellulosa, a due veli goffrati e incollati. La goffratura a mattoncino conferisce alla carta spessore e tenuta a umido: un solo foglio basta ad asciugare le mani.',
           'La piegatura a V intercalata presenta automaticamente il foglio successivo al prelievo, limitando il consumo e i contatti con la pila. Formato del foglio: {sheetSize}, {sheetsPerPack} fogli per confezione.',
           'La confezione integra il sistema di avvio Easy Ply, un’apertura centrale e un’apertura laterale per la ricarica del dispenser, oltre a una marcatura di tracciabilità individuale. Carta idonea al contatto alimentare, certificata EU Ecolabel e PEFC.',
         ],
@@ -350,23 +350,22 @@ export const products = [
           'EU Ecolabel — licenza {ecolabel}.',
           'PEFC — gestione forestale sostenibile.',
           'Carta idonea al contatto alimentare.',
-          'Prodotto in Italia da Realcarta S.r.l., azienda certificata UNI EN ISO 9001.',
+          'Prodotto in Italia da un\u2019azienda certificata UNI EN ISO 9001.',
         ],
         imageAlt:
-          'Cartone Paper Wall arancione e bianco degli asciugamani piegati a V, codice 0491, diciture 100% pura cellulosa, 2 veli, 20,5 × 21 cm, EU Ecolabel e PEFC.',
+          'Cartone arancione e bianco degli asciugamani piegati a V, codice 0491, diciture 100% pura cellulosa, 2 veli, 20,5 × 21 cm, EU Ecolabel e PEFC.',
       },
     },
 
     specs: [
       { k: 'composition', v: { fr: 'Pure cellulose', de: 'Reiner Zellstoff', it: 'Pura cellulosa' } },
       { k: 'plies', v: '2' },
-      { k: 'finish', v: { fr: 'Gaufré collé — trame Paper Wall', de: 'Geprägt und verklebt — Paper-Wall-Prägung', it: 'Goffrata incollata — trama Paper Wall' } },
+      { k: 'finish', v: { fr: 'Gaufré collé, trame briquetée', de: 'Geprägt und verklebt, Ziegelmuster', it: 'Goffrata incollata, trama a mattoncino' } },
       { k: 'fold', v: { fr: 'En V, feuilles intercalées', de: 'V-Falz, Blätter ineinandergelegt', it: 'A V, fogli intercalati' } },
       { k: 'sheetSize', v: '{sheetSize}' },
       { k: 'sheetsPerPack', v: '{sheetsPerPack}' },
       { k: 'ref', v: 'WALL0491' },
-      { k: 'line', v: 'Paper Wall' },
-      { k: 'madeIn', v: { fr: 'Italie — Realcarta S.r.l.', de: 'Italien — Realcarta S.r.l.', it: 'Italia — Realcarta S.r.l.' } },
+      { k: 'madeIn', v: { fr: 'Italie', de: 'Italien', it: 'Italia' } },
     ],
 
     pack: [
@@ -412,14 +411,14 @@ export const products = [
         name: 'Serviettes de table Calipso Professional',
         tagline:
           'Serviette de table {size}, deux plis en cellulose extra, finition lisse. Format standard de la restauration, pliage net et aspect soigné sur table dressée.',
-        brandLabel: 'Gamme',
-        brandValue: 'Calipso® Professional — ligne Roll Suffy, Realcarta',
+        brandLabel: 'Usage',
+        brandValue: 'Restauration et service de table',
         priceUnit: '/ carton',
         priceNotes: ['Soit {pricePerPack} CHF HT le paquet de {napkinsPerPack} serviettes, à titre indicatif.'],
         packaging: 'Carton de {packsPerCase} paquets · {napkinsPerCase} serviettes',
         moq: '{moqCases} cartons ({moqPacks} paquets, {moqNapkins} serviettes) — {moqAmount} CHF HT',
         description: [
-          'Serviette de table professionnelle Calipso Professional, ligne Roll Suffy, au format standard {size}. Deux plis de cellulose extra assurent la tenue en main et l’absence de transparence.',
+          'Serviette de table professionnelle Calipso Professional, au format standard {size}. Deux plis de cellulose extra assurent la tenue en main et l’absence de transparence.',
           'La finition lisse donne un aspect mat et régulier, adapté à une table dressée, et permet un pliage net qui se maintient — ce qui la distingue des serviettes gaufrées.',
           'Les serviettes sont pré-emballées mécaniquement par {napkinsPerPack}. Le papier est apte au contact alimentaire. Carton de {packsPerCase} paquets, soit {napkinsPerCase} serviettes.',
         ],
@@ -443,24 +442,24 @@ export const products = [
         certifications: [
           'Papier apte au contact alimentaire.',
           'Emballage recyclable.',
-          'Produit en Italie par Realcarta S.r.l., entreprise certifiée UNI EN ISO 9001.',
+          'Produit en Italie par une entreprise certifiée UNI EN ISO 9001.',
         ],
         imageAlt:
-          'Paquet de 100 serviettes de table Calipso Professional 33 × 33, ligne Roll Suffy, emballage bleu, mentions 2 plis et 100 % cellulose extra, code PERE0012.',
+          'Paquet de 100 serviettes de table Calipso Professional 33 × 33, emballage bleu, mentions 2 plis et 100 % cellulose extra, code PERE0012.',
       },
 
       de: {
         name: 'Servietten Calipso Professional',
         tagline:
           'Serviette im Format {size}, zweilagig aus Extra-Zellstoff, glatt verarbeitet. Standardformat der Gastronomie, sauberer Bruch und gepflegtes Bild auf dem gedeckten Tisch.',
-        brandLabel: 'Linie',
-        brandValue: 'Calipso® Professional — Linie Roll Suffy, Realcarta',
+        brandLabel: 'Einsatz',
+        brandValue: 'Gastronomie und Tischservice',
         priceUnit: '/ Karton',
         priceNotes: ['Das entspricht {pricePerPack} CHF exkl. MwSt. pro Packung mit {napkinsPerPack} Servietten, als Richtwert.'],
         packaging: 'Karton mit {packsPerCase} Packungen · {napkinsPerCase} Servietten',
         moq: '{moqCases} Kartons ({moqPacks} Packungen, {moqNapkins} Servietten) — {moqAmount} CHF exkl. MwSt.',
         description: [
-          'Professionelle Gastronomieserviette Calipso Professional, Linie Roll Suffy, im Standardformat {size}. Zwei Lagen Extra-Zellstoff sorgen für Griffigkeit und verhindern Durchscheinen.',
+          'Professionelle Gastronomieserviette Calipso Professional, im Standardformat {size}. Zwei Lagen Extra-Zellstoff sorgen für Griffigkeit und verhindern Durchscheinen.',
           'Die glatte Verarbeitung ergibt ein mattes, gleichmässiges Erscheinungsbild für den gedeckten Tisch und einen sauberen Bruch, der hält — darin unterscheidet sie sich von geprägten Servietten.',
           'Die Servietten werden maschinell zu je {napkinsPerPack} Stück vorverpackt. Das Papier ist für Lebensmittelkontakt geeignet. Karton mit {packsPerCase} Packungen, also {napkinsPerCase} Servietten.',
         ],
@@ -484,24 +483,24 @@ export const products = [
         certifications: [
           'Papier für Lebensmittelkontakt geeignet.',
           'Verpackung recycelbar.',
-          'Hergestellt in Italien von Realcarta S.r.l., Unternehmen zertifiziert nach UNI EN ISO 9001.',
+          'Hergestellt in Italien von einem nach UNI EN ISO 9001 zertifizierten Unternehmen.',
         ],
         imageAlt:
-          'Packung mit 100 Servietten Calipso Professional 33 × 33, Linie Roll Suffy, blaue Verpackung, Angaben 2 Lagen und 100 % Extra-Zellstoff, Code PERE0012.',
+          'Packung mit 100 Servietten Calipso Professional 33 × 33, blaue Verpackung, Angaben 2 Lagen und 100 % Extra-Zellstoff, Code PERE0012.',
       },
 
       it: {
         name: 'Tovaglioli Calipso Professional',
         tagline:
           'Tovagliolo da tavola {size}, a due veli in cellulosa extra, finitura liscia. Formato standard della ristorazione, piega netta e resa curata sulla tavola apparecchiata.',
-        brandLabel: 'Linea',
-        brandValue: 'Calipso® Professional — linea Roll Suffy, Realcarta',
+        brandLabel: 'Impiego',
+        brandValue: 'Ristorazione e servizio di sala',
         priceUnit: '/ cartone',
         priceNotes: ['Pari a {pricePerPack} CHF IVA esclusa a confezione da {napkinsPerPack} tovaglioli, a titolo indicativo.'],
         packaging: 'Cartone da {packsPerCase} confezioni · {napkinsPerCase} tovaglioli',
         moq: '{moqCases} cartoni ({moqPacks} confezioni, {moqNapkins} tovaglioli) — {moqAmount} CHF IVA esclusa',
         description: [
-          'Tovagliolo da tavola professionale Calipso Professional, linea Roll Suffy, nel formato standard {size}. Due veli di cellulosa extra garantiscono tenuta in mano e assenza di trasparenza.',
+          'Tovagliolo da tavola professionale Calipso Professional, nel formato standard {size}. Due veli di cellulosa extra garantiscono tenuta in mano e assenza di trasparenza.',
           'La finitura liscia dà un aspetto opaco e regolare, adatto alla tavola apparecchiata, e consente una piega netta che si mantiene — ciò che lo distingue dai tovaglioli goffrati.',
           'I tovaglioli sono preincartati meccanicamente da {napkinsPerPack}. La carta è idonea al contatto alimentare. Cartone da {packsPerCase} confezioni, pari a {napkinsPerCase} tovaglioli.',
         ],
@@ -525,10 +524,10 @@ export const products = [
         certifications: [
           'Carta idonea al contatto alimentare.',
           'Confezione riciclabile.',
-          'Prodotto in Italia da Realcarta S.r.l., azienda certificata UNI EN ISO 9001.',
+          'Prodotto in Italia da un\u2019azienda certificata UNI EN ISO 9001.',
         ],
         imageAlt:
-          'Confezione da 100 tovaglioli Calipso Professional 33 × 33, linea Roll Suffy, confezione azzurra, diciture 2 veli e 100% cellulosa extra, codice PERE0012.',
+          'Confezione da 100 tovaglioli Calipso Professional 33 × 33, confezione azzurra, diciture 2 veli e 100% cellulosa extra, codice PERE0012.',
       },
     },
 
@@ -539,8 +538,7 @@ export const products = [
       { k: 'sheetSize', v: '{size}' },
       { k: 'napkinsPerPack', v: '{napkinsPerPack}' },
       { k: 'ref', v: 'PERE0012' },
-      { k: 'line', v: 'Roll Suffy — Calipso® Professional' },
-      { k: 'madeIn', v: { fr: 'Italie — Realcarta S.r.l.', de: 'Italien — Realcarta S.r.l.', it: 'Italia — Realcarta S.r.l.' } },
+      { k: 'madeIn', v: { fr: 'Italie', de: 'Italien', it: 'Italia' } },
     ],
 
     pack: [
@@ -586,8 +584,8 @@ export const products = [
         name: 'Draps d’examen médicaux professionnels',
         tagline:
           'Drap d’examen en pure cellulose deux plis, gaufré et collé, rouleau de {rollLength} m × {rollWidth} cm. Chaque rouleau est emballé individuellement et le papier est certifié EU Ecolabel.',
-        brandLabel: 'Gamme',
-        brandValue: 'Paper Wall — ligne médicale, Realcarta',
+        brandLabel: 'Usage',
+        brandValue: 'Cabinets médicaux et soins',
         priceUnit: '/ rouleau',
         priceNotes: [
           '{pricePerCase} CHF HT le carton de {rollsPerCase} rouleaux.',
@@ -596,7 +594,7 @@ export const products = [
         packaging: 'Carton de {rollsPerCase} rouleaux · {metersPerCase} mètres',
         moq: '{moqCases} cartons ({moqRolls} rouleaux, {moqMeters} mètres) — {moqAmount} CHF HT',
         description: [
-          'Drap d’examen professionnel de la ligne médicale Paper Wall, destiné à la protection des tables de soin et d’examen. Rouleau de {rollLength} mètres sur {rollWidth} cm de largeur, dimension adaptée aux tables d’examen standard.',
+          'Drap d’examen professionnel destiné à la protection des tables de soin et d’examen. Rouleau de {rollLength} mètres sur {rollWidth} cm de largeur, dimension adaptée aux tables d’examen standard.',
           'Le papier est en pure cellulose deux plis, gaufré et collé : il absorbe sans se percer, ne colle pas à la peau et conserve la cohésion de ses plis au déroulage.',
           'Chaque rouleau est emballé individuellement, ce qui préserve son état en réserve jusqu’à la mise en place. Carton de {rollsPerCase} rouleaux, soit {metersPerCase} mètres. Papier certifié EU Ecolabel.',
         ],
@@ -620,7 +618,7 @@ export const products = [
         certifications: [
           'EU Ecolabel.',
           'Papier en pure cellulose, recyclable.',
-          'Fabriqué en Italie par Realcarta S.r.l., entreprise certifiée UNI EN ISO 9001.',
+          'Fabriqué en Italie par une entreprise certifiée UNI EN ISO 9001.',
           'Papier de protection à usage unique. Produit non stérile, non présenté comme dispositif médical.',
         ],
         imageAlt:
@@ -631,8 +629,8 @@ export const products = [
         name: 'Medizinische Ärzterollen',
         tagline:
           'Ärzterolle aus zweilagigem reinem Zellstoff, geprägt und verklebt, Rolle {rollLength} m × {rollWidth} cm. Jede Rolle ist einzeln verpackt, das Papier ist EU-Ecolabel-zertifiziert.',
-        brandLabel: 'Linie',
-        brandValue: 'Paper Wall — Medizinlinie, Realcarta',
+        brandLabel: 'Einsatz',
+        brandValue: 'Arztpraxen und Behandlung',
         priceUnit: '/ Rolle',
         priceNotes: [
           '{pricePerCase} CHF exkl. MwSt. pro Karton mit {rollsPerCase} Rollen.',
@@ -641,7 +639,7 @@ export const products = [
         packaging: 'Karton mit {rollsPerCase} Rollen · {metersPerCase} Meter',
         moq: '{moqCases} Kartons ({moqRolls} Rollen, {moqMeters} Meter) — {moqAmount} CHF exkl. MwSt.',
         description: [
-          'Professionelle Ärzterolle der Medizinlinie Paper Wall, für den Schutz von Behandlungs- und Untersuchungsliegen. Rolle von {rollLength} Metern Länge und {rollWidth} cm Breite, abgestimmt auf Standard-Untersuchungsliegen.',
+          'Professionelle Ärzterolle für den Schutz von Behandlungs- und Untersuchungsliegen. Rolle von {rollLength} Metern Länge und {rollWidth} cm Breite, abgestimmt auf Standard-Untersuchungsliegen.',
           'Das Papier besteht aus zwei Lagen reinem Zellstoff, geprägt und verklebt: Es saugt auf, ohne durchzureissen, klebt nicht auf der Haut und behält beim Abrollen den Verbund seiner Lagen.',
           'Jede Rolle ist einzeln verpackt und bleibt damit im Lager bis zum Einsetzen unversehrt. Karton mit {rollsPerCase} Rollen, also {metersPerCase} Meter. Papier EU-Ecolabel-zertifiziert.',
         ],
@@ -665,7 +663,7 @@ export const products = [
         certifications: [
           'EU Ecolabel.',
           'Papier aus reinem Zellstoff, recycelbar.',
-          'Hergestellt in Italien von Realcarta S.r.l., Unternehmen zertifiziert nach UNI EN ISO 9001.',
+          'Hergestellt in Italien von einem nach UNI EN ISO 9001 zertifizierten Unternehmen.',
           'Schutzpapier zum einmaligen Gebrauch. Nicht steril, kein zertifiziertes Medizinprodukt.',
         ],
         imageAlt:
@@ -676,8 +674,8 @@ export const products = [
         name: 'Lenzuolini medici professionali',
         tagline:
           'Lenzuolino in pura cellulosa a due veli, goffrato e incollato, rotolo da {rollLength} m × {rollWidth} cm. Ogni rotolo è confezionato singolarmente e la carta è certificata EU Ecolabel.',
-        brandLabel: 'Linea',
-        brandValue: 'Paper Wall — linea medica, Realcarta',
+        brandLabel: 'Impiego',
+        brandValue: 'Studi medici e cura',
         priceUnit: '/ rotolo',
         priceNotes: [
           '{pricePerCase} CHF IVA esclusa il cartone da {rollsPerCase} rotoli.',
@@ -686,7 +684,7 @@ export const products = [
         packaging: 'Cartone da {rollsPerCase} rotoli · {metersPerCase} metri',
         moq: '{moqCases} cartoni ({moqRolls} rotoli, {moqMeters} metri) — {moqAmount} CHF IVA esclusa',
         description: [
-          'Lenzuolino professionale della linea medica Paper Wall, destinato alla protezione dei lettini da cura e da visita. Rotolo da {rollLength} metri per {rollWidth} cm di altezza, dimensione adatta ai lettini da visita standard.',
+          'Lenzuolino professionale destinato alla protezione dei lettini da cura e da visita. Rotolo da {rollLength} metri per {rollWidth} cm di altezza, dimensione adatta ai lettini da visita standard.',
           'La carta è in pura cellulosa a due veli, goffrata e incollata: assorbe senza bucarsi, non si attacca alla pelle e mantiene la coesione dei veli durante lo svolgimento.',
           'Ogni rotolo è confezionato singolarmente e resta quindi integro in magazzino fino alla messa in opera. Cartone da {rollsPerCase} rotoli, pari a {metersPerCase} metri. Carta certificata EU Ecolabel.',
         ],
@@ -710,7 +708,7 @@ export const products = [
         certifications: [
           'EU Ecolabel.',
           'Carta in pura cellulosa, riciclabile.',
-          'Prodotto in Italia da Realcarta S.r.l., azienda certificata UNI EN ISO 9001.',
+          'Prodotto in Italia da un\u2019azienda certificata UNI EN ISO 9001.',
           'Carta di protezione monouso. Prodotto non sterile, non dispositivo medico certificato.',
         ],
         imageAlt:
@@ -725,8 +723,7 @@ export const products = [
       { k: 'rollLength', v: { fr: '{rollLength} mètres', de: '{rollLength} Meter', it: '{rollLength} metri' } },
       { k: 'rollWidth', v: '{rollWidth} cm' },
       { k: 'ref', v: 'WALL085' },
-      { k: 'line', v: { fr: 'Paper Wall — ligne médicale', de: 'Paper Wall — Medizinlinie', it: 'Paper Wall — linea medica' } },
-      { k: 'madeIn', v: { fr: 'Italie — Realcarta S.r.l.', de: 'Italien — Realcarta S.r.l.', it: 'Italia — Realcarta S.r.l.' } },
+      { k: 'madeIn', v: { fr: 'Italie', de: 'Italien', it: 'Italia' } },
     ],
 
     pack: [

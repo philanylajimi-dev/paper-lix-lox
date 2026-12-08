@@ -38,8 +38,10 @@ paper-lix-lox/
 │   ├── i18n/{fr,de,it}.json ← GÉNÉRÉS — paquets de langue
 │   ├── fonts/                 Jost, Cormorant Garamond, IBM Plex Mono (woff2)
 │   └── images/                logo, photographies, image de partage
-├── docs/product-sources.md    d'où vient chaque information publiée
-├── _original/                 fichiers sources intacts (photos, logo)
+├── _interne/              ← JAMAIS PUBLIÉ (voir .gitignore)
+│   ├── product-sources.md     d'où vient chaque information publiée
+│   ├── originaux/             fichiers sources intacts (photos, logo)
+│   └── captures/              captures de recette
 ├── robots.txt · sitemap.xml · .nojekyll
 └── README.md
 ```
@@ -89,11 +91,11 @@ a rien à modifier dans le CSS ni dans le HTML.
 
 ### 1. Préparer la photographie
 
-Placer l'original dans `_original/`, puis produire la version web :
+Placer l'original dans `_interne/originaux/`, puis produire la version web :
 
 ```bash
 # Depuis un dossier où sharp est installé (npm i sharp)
-node -e "require('sharp')('_original/ma-photo.png')
+node -e "require('sharp')('_interne/originaux/ma-photo.png')
   .resize({width:1200, withoutEnlargement:true})
   .webp({quality:86, effort:6})
   .toFile('assets/images/mon-produit.webp')"
@@ -204,7 +206,7 @@ l'allemand dont les mots sont les plus longs.
 
 ### 5. Documenter la source
 
-Ajouter une section au fichier `docs/product-sources.md` : d'où viennent les
+Ajouter une section au fichier `_interne/product-sources.md` : d'où viennent les
 caractéristiques, l'adresse de la fiche du fabricant, l'origine de la
 photographie, et ce qui a été volontairement exclu. C'est ce document qui permet
 de vérifier une information un an plus tard sans tout refaire.
@@ -255,8 +257,10 @@ navigateur pour vérifier (ou ouvrir en navigation privée).
 - Ne pas publier de clé, de jeton ou de mot de passe : le dépôt est public.
 - Ne pas toucher au dépôt `af-lix-lox-catalogue` ni au projet Shopify : ce
   catalogue est totalement indépendant.
-- Ne pas supprimer `_original/` : ce sont les fichiers sources, dont la
-  photographie d'origine des bobines.
+- Ne pas supprimer `_interne/` : ce sont les fichiers sources, dont la
+  photographie d'origine des bobines, et la documentation des sources.
+- Ne pas retirer `_interne/` du `.gitignore` : ce dossier nomme le
+  fournisseur et n'a pas sa place dans un dépôt public.
 
 ---
 
@@ -264,12 +268,13 @@ navigateur pour vérifier (ou ouvrir en navigation privée).
 
 | Sujet | Décision |
 |---|---|
-| Identité graphique | Jetons, couleurs, typographies et échelle d'espacement repris à l'identique du catalogue AF LIX LOX |
+| Identité graphique | Typographies, échelle d'espacement et grammaire (pas d'arrondi, pas d'ombre) reprises du catalogue AF LIX LOX. La palette vient de l'étiquette AF LIX LOX des rouleaux multi-usages : bleu pétrole #00435D, bleu glacier #D8E7EC, bleu pastel #A9C6D2, noir et blanc |
 | Polices | Hébergées localement (`assets/fonts/`) — pas de requête vers Google Fonts, donc pas de tiers qui observe les visiteurs |
 | Images | WebP, dimensions déclarées dans le HTML pour éviter tout décalage au chargement, chargement différé sauf la première |
 | Langue par défaut | Français, écrit dans `index.html`. L'allemand et l'italien sont chargés à la demande |
 | Mémorisation de la langue | `localStorage`, clé `plx-langue` |
 | Mesure d'audience | Aucune. Pas de cookie, pas de traceur, pas de script tiers |
+| Confidentialité fournisseur | Le catalogue ne nomme aucun fournisseur. Les fiches disent le pays de fabrication et les certifications, jamais la raison sociale ni la ligne du fabricant. La documentation qui les cite vit dans `_interne/`, hors du dépôt |
 | Données structurées | `Organization` et `ItemList` seulement. Volontairement **sans** balises d'offre commerciale : elles feraient apparaître le catalogue comme une boutique en ligne dans les résultats de recherche, alors qu'on ne vend pas à l'unité |
 | Panneaux dépliables | Vrais `<details>` : sans JavaScript, et pour les moteurs de recherche, tout le contenu est présent et s'ouvre normalement. Le script ne fait qu'animer la hauteur à l'ouverture et à la fermeture |
 | Année du copyright | Calculée par le navigateur, jamais écrite en dur |

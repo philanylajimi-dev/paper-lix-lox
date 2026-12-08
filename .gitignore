@@ -2,3 +2,10 @@
 .claude/
 .DS_Store
 node_modules/
+
+# Dossier interne : jamais publié.
+# Il contient la documentation des sources produits, les fichiers originaux
+# (photographies, logo) et les captures de recette. Rien de tout cela n'a sa
+# place dans un dépôt public : la documentation nomme le fournisseur, et les
+# originaux sont des fichiers de travail.
+_interne/
