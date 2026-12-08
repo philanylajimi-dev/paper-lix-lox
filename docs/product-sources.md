@@ -88,9 +88,10 @@ Relevé directement sur la photographie du produit :
 | Grammage, longueur totale, diamètre du rouleau et du mandrin, dimensions du carton | Non publiés par le fabricant, et absents de notre emballage |
 | « Produit de qualité contrôlé à chaque étape » | Argument marketing du fabricant portant sur sa propre référence ; non repris tel quel |
 
-Le catalogue affiche par ailleurs, sous la fiche, une note signalant que ce
-produit est conditionné sous notre emballage et que ses caractéristiques
-publiées sont celles de cet emballage.
+Le catalogue ne porte **aucune mention** de ces divergences : ce sont des
+informations internes, sans place dans un document commercial. Elles sont
+tenues ici, et ici seulement. Les fiches publient les caractéristiques de
+notre emballage, sans les commenter.
 
 ---
 
@@ -149,7 +150,7 @@ la fiche du site : il est publié parce qu'il est lisible sur le produit.
 ### Non communiqué par le fabricant
 
 Grammage, dimensions et poids du carton, références des distributeurs
-compatibles. Annoncés comme tels dans la fiche.
+compatibles. Ces données ne sont ni publiées ni estimées.
 
 ---
 
@@ -251,7 +252,7 @@ conditionnement par 9 rouleaux sont confirmés par la fiche officielle.
 | Diamètre du rouleau et du mandrin | Non publiés |
 | Grammage | Non publié |
 | Dimensions et poids du carton | Non publiés |
-| Caractère stérile, statut de dispositif médical, propriétés antibactériennes | **Jamais revendiqués.** Le fabricant ne les revendique pas. La fiche porte une note explicite le précisant. |
+| Caractère stérile, statut de dispositif médical, propriétés antibactériennes | **Jamais revendiqués.** Le fabricant ne les revendique pas. Le panneau « Certifications et environnement » de la fiche porte la mention explicite : papier de protection à usage unique, produit non stérile, non présenté comme dispositif médical. |
 
 ---
 
@@ -269,6 +270,19 @@ Aucun catalogue PDF produit n'a été trouvé en accès public sur le site à la
 du relevé : le lien « Scarica il catalogo prodotti » de la page d'accueil ne
 pointait vers aucun fichier téléchargeable, et le seul PDF accessible était le
 certificat d'énergie renouvelable, sans donnée produit.
+
+---
+
+## Note sur la présentation du catalogue
+
+Depuis la révision du 8 décembre 2026, les fiches ne laissent visibles sans
+interaction que la photographie, la référence, le nom, deux phrases de
+présentation, le prix, le conditionnement et le minimum d'achat. Le reste —
+description, points forts, données techniques, logistique, secteurs,
+certifications — se déplie. Aucune information n'a été retirée du catalogue
+à cette occasion, à deux exceptions près, toutes deux documentées ci-dessus :
+les notes expliquant les divergences entre nos emballages et les fiches du
+fabricant, et les listes « non communiqué par le fabricant ».
 
 ---
 

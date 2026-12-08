@@ -157,13 +157,11 @@ function buildLang(lang) {
       price: { whole, cents, currency: site.currency, ht: t.htShort, unit: c.priceUnit },
       priceNotes: c.priceNotes,
       moq: c.moq,
-      highlights: c.highlights,
+      packaging: c.packaging,
       description: c.description,
       advantages: c.advantages,
       sectors: c.sectors,
       certifications: c.certifications,
-      notCommunicated: c.notCommunicated,
-      note: c.note ?? null,
       specs,
       pack,
     };
@@ -204,8 +202,31 @@ function renderProduct(p, t, first) {
     ? ' fetchpriority="high" decoding="async"'
     : ' loading="lazy" decoding="async"';
 
+  /* Un panneau n'est produit que s'il a quelque chose à dire : une fiche sans
+     certification vérifiée n'affiche pas de rubrique « Certifications » vide. */
+  const panneau = (titre, contenu) =>
+    contenu
+      ? `<details class="detail">
+      <summary class="detail__tete">${esc(titre)}</summary>
+      <div class="detail__corps"><div class="detail__contenu">${contenu}</div></div>
+    </details>`
+      : '';
+
+  const panneaux = [
+    panneau(t.descriptionTitle, p.description.length
+      ? `<div class="texte">${p.description.map((x) => `<p>${esc(x)}</p>`).join('')}</div>` : ''),
+    panneau(t.advantages, p.advantages.length
+      ? `<ul class="atouts">${li(p.advantages)}</ul>` : ''),
+    panneau(t.techTitle, p.specs.length ? `<dl class="fiche">${dlRows(p.specs)}</dl>` : ''),
+    panneau(t.packTitle, p.pack.length ? `<dl class="fiche">${dlRows(p.pack)}</dl>` : ''),
+    panneau(t.sectorsTitle, p.sectors.length
+      ? `<ul class="liste-fine liste-fine--2">${li(p.sectors)}</ul>` : ''),
+    panneau(t.certTitle, p.certifications.length
+      ? `<ul class="liste-fine">${li(p.certifications)}</ul>` : ''),
+  ].filter(Boolean).join('\n    ');
+
   return `
-<article class="produit${p.alt ? ' produit--alt' : ''}${p.alt ? ' produit--inverse' : ''} js-paraitre" id="produit-${p.id}" aria-labelledby="nom-${p.id}">
+<article class="produit${p.alt ? ' produit--alt produit--inverse' : ''} js-paraitre" id="produit-${p.id}" aria-labelledby="nom-${p.id}">
   <div class="produit__haut">
 
     <figure class="produit__visuel">
@@ -223,8 +244,6 @@ function renderProduct(p, t, first) {
       <h3 class="produit__nom" id="nom-${p.id}">${esc(p.name)}</h3>
       <p class="produit__tagline">${esc(p.tagline)}</p>
 
-      <ul class="reperes">${li(p.highlights, 'repere')}</ul>
-
       <div class="tarif">
         <p class="prix">
           <span class="prix__v">${esc(p.price.whole)}<span class="prix__sep">,</span><span class="prix__c">${esc(p.price.cents)}</span></span>
@@ -233,52 +252,25 @@ function renderProduct(p, t, first) {
           <span class="prix__unite">${esc(p.price.unit)}</span>
         </p>
         <ul class="prix__notes">${li(p.priceNotes)}</ul>
-        <p class="moq">
-          <span class="moq__l">${esc(t.moqLabel)}</span>
-          <span class="moq__v">${esc(p.moq)}</span>
-        </p>
+
+        <dl class="conditions">
+          <div>
+            <dt>${esc(t.packagingLabel)}</dt>
+            <dd>${esc(p.packaging)}</dd>
+          </div>
+          <div class="conditions__moq">
+            <dt>${esc(t.moqLabel)}</dt>
+            <dd>${esc(p.moq)}</dd>
+          </div>
+        </dl>
+
         <p class="tva">${esc(t.vatNotice)}</p>
       </div>
     </div>
   </div>
 
-  <div class="produit__corps">
-    <div class="texte">${p.description.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
-
-    <div class="atouts">
-      <h4 class="bloc__t">${esc(t.advantages)}</h4>
-      <ul>${li(p.advantages)}</ul>
-    </div>
-  </div>
-
-  ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
-
   <div class="details">
-    <details class="detail">
-      <summary class="detail__tete">${esc(t.techTitle)}</summary>
-      <div class="detail__corps"><dl class="fiche">${dlRows(p.specs)}</dl></div>
-    </details>
-
-    <details class="detail">
-      <summary class="detail__tete">${esc(t.packTitle)}</summary>
-      <div class="detail__corps"><dl class="fiche">${dlRows(p.pack)}</dl></div>
-    </details>
-
-    <details class="detail">
-      <summary class="detail__tete">${esc(t.sectorsTitle)}</summary>
-      <div class="detail__corps"><ul class="liste-fine liste-fine--2">${li(p.sectors)}</ul></div>
-    </details>
-
-    <details class="detail">
-      <summary class="detail__tete">${esc(t.certTitle)}</summary>
-      <div class="detail__corps">
-        <ul class="liste-fine">${li(p.certifications)}</ul>
-        <div class="absent">
-          <p class="absent__t">${esc(t.notCommunicated)}</p>
-          <ul class="liste-fine">${li(p.notCommunicated)}</ul>
-        </div>
-      </div>
-    </details>
+    ${panneaux}
   </div>
 </article>`;
 }

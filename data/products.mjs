@@ -8,6 +8,14 @@
  * Changer un prix ou une quantité minimale se fait donc dans `facts`, et la
  * valeur se propage aux trois langues. Voir README.md § « Ajouter un produit ».
  *
+ * Ce qui reste visible sans interaction : la photographie, la référence, le
+ * nom, deux phrases de présentation, le prix, le conditionnement et le
+ * minimum d'achat. Tout le reste — description, points forts, données
+ * techniques, logistique, secteurs, certifications — se déplie.
+ *
+ * Ton : commercial, sobre et factuel. Pas de métaphore, pas d'argument qui ne
+ * repose pas sur une caractéristique vérifiée.
+ *
  * Les champs `specs` et `pack` sont des listes de paires :
  *   { k: 'cléDeLibellé', v: 'valeur' }
  * `k` est traduit via ui[lang].specLabels, `v` est soit une valeur universelle
@@ -47,33 +55,26 @@ export const products = [
     i18n: {
       fr: {
         name: 'Bobines d’essuyage professionnelles multi-usages',
-        tagline: 'Le rouleau à tout faire d’un établissement, en pure cellulose deux plis.',
+        tagline:
+          'Bobine multi-usages en pure cellulose deux plis, micro-gaufrée et collée. Absorption immédiate et tenue à l’humide pour l’essuyage quotidien en cuisine, en atelier et en zone sanitaire.',
         brandLabel: 'Marque',
         brandValue: 'AF LIX LOX',
         priceUnit: '/ paquet de {rollsPerPack} rouleaux',
-        priceNotes: [
-          'Soit {pricePerRoll} CHF HT le rouleau, à titre indicatif.',
-        ],
+        priceNotes: ['Soit {pricePerRoll} CHF HT le rouleau, à titre indicatif.'],
+        packaging: 'Paquet de {rollsPerPack} rouleaux · {sheets} feuilles par rouleau',
         moq: '{moqPacks} paquets ({moqRolls} rouleaux) — {moqAmount} CHF HT',
-        highlights: [
-          '100 % pure cellulose',
-          '2 plis',
-          '{sheets} feuilles',
-          '{sheetSize}',
-          'Micro-gaufré',
-        ],
         description: [
-          'La bobine d’essuyage AF LIX LOX est le consommable à tout faire d’un établissement professionnel : on l’installe là où le travail se fait — plan de travail, poste de montage, comptoir, local sanitaire — et elle encaisse le reste. Deux plis de pure cellulose et un micro-gaufrage qui multiplie la surface de contact du papier : la feuille absorbe immédiatement, sans se déliter ni laisser de peluches sur la surface essuyée.',
-          'Le format de la feuille, {sheetSize}, correspond au geste quotidien : assez grand pour une main ouverte, assez mesuré pour qu’on n’en gaspille pas la moitié à chaque passage. Les {sheets} feuilles prédécoupées se détachent nettement, une à une, sans entraîner la suivante — c’est le micro-gaufrage collé qui maintient les deux plis solidaires, y compris une fois le papier humide.',
-          'Le conditionnement par deux rouleaux sous film se range en hauteur dans un placard de service et se remplace sans outil. Le papier porte le pictogramme de contact alimentaire : la même référence passe de la cuisine à l’atelier sans qu’il faille en stocker deux.',
+          'Bobine d’essuyage professionnelle en 100 % pure cellulose, composée de deux plis micro-gaufrés et collés. Le micro-gaufrage augmente la surface d’absorption et maintient les deux plis solidaires, y compris sur surface humide.',
+          'Chaque rouleau comporte {sheets} feuilles prédécoupées au format {sheetSize}, pour un dosage précis et une consommation maîtrisée. Le papier est apte au contact alimentaire : une seule référence couvre les plans de travail et les postes techniques.',
+          'Conditionnement par paquet de {rollsPerPack} rouleaux sous film, adapté au stockage en réserve et au remplacement rapide. Papier certifié {fscLicence}.',
         ],
         advantages: [
           'Deux plis de pure cellulose : absorption immédiate, sans peluches.',
-          'Micro-gaufrage collé : les plis restent solidaires, même humides.',
-          '{sheets} feuilles prédécoupées par rouleau : un dosage net, pas de gaspillage.',
-          'Papier apte au contact alimentaire : une seule référence pour la cuisine et l’atelier.',
-          'Papier certifié {fscLicence} (mention portée par notre emballage).',
-          'Paquet de {rollsPerPack} rouleaux : stockage compact, remplacement immédiat.',
+          'Micro-gaufrage collé : tenue des plis à l’état humide.',
+          '{sheets} feuilles prédécoupées par rouleau : dosage précis.',
+          'Apte au contact alimentaire : usage en cuisine comme en atelier.',
+          'Papier certifié {fscLicence}.',
+          'Paquet de {rollsPerPack} rouleaux : stockage compact.',
         ],
         sectors: [
           'Restaurants, brasseries et cuisines professionnelles',
@@ -85,51 +86,36 @@ export const products = [
           'Locaux sanitaires et d’entretien',
         ],
         certifications: [
-          'Papier certifié {fscLicence} — mention FSC® MIX portée par l’emballage du produit.',
-          'Apte au contact alimentaire — pictogramme porté par l’emballage du produit.',
-          'Emballage et mandrin recyclables — pictogramme porté par l’emballage du produit.',
+          'Papier certifié FSC® MIX, licence C106996.',
+          'Apte au contact alimentaire.',
+          'Emballage et mandrin recyclables.',
         ],
-        notCommunicated: [
-          'Grammage du papier',
-          'Longueur totale du rouleau',
-          'Diamètre du rouleau et du mandrin',
-          'Dimensions et poids du carton, données palette',
-        ],
-        note:
-          'Cette référence est conditionnée sous notre propre emballage AF LIX LOX. Les caractéristiques publiées ici sont celles qui figurent sur cet emballage : elles font foi. Les données de la fiche documentaire du fabricant qui ne s’appliquent pas à notre version — à commencer par le nombre de feuilles — n’ont volontairement pas été reprises.',
         imageAlt:
           'Paquet de deux bobines d’essuyage AF LIX LOX sous film, étiquette « 2 rouleaux multi-usages, 100 % pure cellulose, 2 plis, 479 feuilles », référence AFL135.',
       },
 
       de: {
         name: 'Professionelle Mehrzweck-Papierrollen',
-        tagline: 'Die Allzweckrolle für den Betrieb, aus zweilagigem reinem Zellstoff.',
+        tagline:
+          'Mehrzweckrolle aus zweilagigem reinem Zellstoff, mikrogeprägt und verklebt. Sofortige Saugkraft und Nassfestigkeit für das tägliche Wischen in Küche, Werkstatt und Sanitärbereich.',
         brandLabel: 'Marke',
         brandValue: 'AF LIX LOX',
         priceUnit: '/ Packung mit {rollsPerPack} Rollen',
-        priceNotes: [
-          'Das entspricht {pricePerRoll} CHF exkl. MwSt. pro Rolle, als Richtwert.',
-        ],
+        priceNotes: ['Das entspricht {pricePerRoll} CHF exkl. MwSt. pro Rolle, als Richtwert.'],
+        packaging: 'Packung mit {rollsPerPack} Rollen · {sheets} Blatt pro Rolle',
         moq: '{moqPacks} Packungen ({moqRolls} Rollen) — {moqAmount} CHF exkl. MwSt.',
-        highlights: [
-          '100 % reiner Zellstoff',
-          '2 Lagen',
-          '{sheets} Blatt',
-          '{sheetSize}',
-          'Mikrogeprägt',
-        ],
         description: [
-          'Die Mehrzweckrolle von AF LIX LOX ist das Allzweck-Verbrauchsmaterial eines Fachbetriebs: Sie wird dort angebracht, wo gearbeitet wird — Arbeitsfläche, Montageplatz, Theke, Sanitärraum — und hält den Rest aus. Zwei Lagen reiner Zellstoff und eine Mikroprägung, welche die Kontaktfläche des Papiers vervielfacht: Das Blatt saugt sofort auf, ohne sich aufzulösen oder Fusseln auf der abgewischten Fläche zu hinterlassen.',
-          'Das Blattformat von {sheetSize} ist auf den täglichen Handgriff abgestimmt: gross genug für eine offene Hand, knapp genug, dass nicht bei jedem Griff die Hälfte verschwendet wird. Die {sheets} vorgestanzten Blätter lösen sich sauber einzeln ab, ohne das nächste mitzuziehen — die verklebte Mikroprägung hält die beiden Lagen zusammen, auch wenn das Papier feucht ist.',
-          'Die Packung mit zwei folienverpackten Rollen lässt sich hochkant im Materialschrank verstauen und ohne Werkzeug austauschen. Das Papier trägt das Piktogramm für Lebensmittelkontakt: Dieselbe Referenz wechselt von der Küche in die Werkstatt, ohne dass zwei Artikel gelagert werden müssen.',
+          'Professionelle Mehrzweckrolle aus 100 % reinem Zellstoff, zweilagig, mikrogeprägt und verklebt. Die Mikroprägung vergrössert die Saugfläche und hält die beiden Lagen zusammen, auch auf feuchtem Untergrund.',
+          'Jede Rolle umfasst {sheets} vorgestanzte Blätter im Format {sheetSize} — für genaue Dosierung und kontrollierten Verbrauch. Das Papier ist für Lebensmittelkontakt geeignet: Eine einzige Referenz deckt Arbeitsflächen und technische Arbeitsplätze ab.',
+          'Verpackt in Packungen zu {rollsPerPack} Rollen unter Folie, geeignet für die Lagerhaltung und den schnellen Wechsel. Papier zertifiziert nach {fscLicence}.',
         ],
         advantages: [
           'Zwei Lagen reiner Zellstoff: sofortige Saugkraft, fusselfrei.',
-          'Verklebte Mikroprägung: Die Lagen bleiben verbunden, auch feucht.',
-          '{sheets} vorgestanzte Blätter pro Rolle: sauber dosiert, ohne Verschwendung.',
-          'Für Lebensmittelkontakt geeignet: eine einzige Referenz für Küche und Werkstatt.',
-          'Papier zertifiziert nach {fscLicence} (Angabe auf unserer Verpackung).',
-          'Packung mit {rollsPerPack} Rollen: kompakte Lagerung, sofortiger Ersatz.',
+          'Verklebte Mikroprägung: Lagenhaftung auch im feuchten Zustand.',
+          '{sheets} vorgestanzte Blätter pro Rolle: genaue Dosierung.',
+          'Für Lebensmittelkontakt geeignet: Einsatz in Küche wie Werkstatt.',
+          'Papier zertifiziert nach {fscLicence}.',
+          'Packung mit {rollsPerPack} Rollen: kompakte Lagerung.',
         ],
         sectors: [
           'Restaurants, Gaststätten und Profiküchen',
@@ -141,51 +127,36 @@ export const products = [
           'Sanitär- und Reinigungsräume',
         ],
         certifications: [
-          'Papier zertifiziert nach {fscLicence} — Angabe FSC® MIX auf der Produktverpackung.',
-          'Für Lebensmittelkontakt geeignet — Piktogramm auf der Produktverpackung.',
-          'Verpackung und Hülse recycelbar — Piktogramm auf der Produktverpackung.',
+          'Papier zertifiziert nach FSC® MIX, Lizenz C106996.',
+          'Für Lebensmittelkontakt geeignet.',
+          'Verpackung und Hülse recycelbar.',
         ],
-        notCommunicated: [
-          'Flächengewicht des Papiers',
-          'Gesamtlänge der Rolle',
-          'Rollen- und Hülsendurchmesser',
-          'Kartonmasse und -gewicht, Palettendaten',
-        ],
-        note:
-          'Diese Referenz wird unter unserer eigenen Verpackung AF LIX LOX konfektioniert. Die hier veröffentlichten Eigenschaften sind jene, die auf dieser Verpackung stehen: Sie sind massgebend. Angaben aus dem technischen Datenblatt des Herstellers, die für unsere Version nicht gelten — allen voran die Blattzahl —, wurden bewusst nicht übernommen.',
         imageAlt:
           'Packung mit zwei folienverpackten Mehrzweck-Papierrollen AF LIX LOX, Etikett «2 Rollen Mehrzweck, 100 % reiner Zellstoff, 2 Lagen, 479 Blatt», Artikelnummer AFL135.',
       },
 
       it: {
         name: 'Bobine di carta professionali multiuso',
-        tagline: 'Il rotolo buono per tutto in un’attività, in pura cellulosa a due veli.',
+        tagline:
+          'Bobina multiuso in pura cellulosa a due veli, microgoffrata e incollata. Assorbimento immediato e tenuta a umido per l’asciugatura quotidiana in cucina, in officina e nei locali igienici.',
         brandLabel: 'Marchio',
         brandValue: 'AF LIX LOX',
         priceUnit: '/ confezione da {rollsPerPack} rotoli',
-        priceNotes: [
-          'Pari a {pricePerRoll} CHF IVA esclusa al rotolo, a titolo indicativo.',
-        ],
+        priceNotes: ['Pari a {pricePerRoll} CHF IVA esclusa al rotolo, a titolo indicativo.'],
+        packaging: 'Confezione da {rollsPerPack} rotoli · {sheets} fogli per rotolo',
         moq: '{moqPacks} confezioni ({moqRolls} rotoli) — {moqAmount} CHF IVA esclusa',
-        highlights: [
-          '100% pura cellulosa',
-          '2 veli',
-          '{sheets} fogli',
-          '{sheetSize}',
-          'Microgoffrata',
-        ],
         description: [
-          'La bobina multiuso AF LIX LOX è il materiale di consumo buono per tutto in un’attività professionale: si installa dove si lavora — piano di lavoro, postazione di montaggio, bancone, locale igienico — e regge il resto. Due veli di pura cellulosa e una microgoffratura che moltiplica la superficie di contatto della carta: il foglio assorbe subito, senza sfaldarsi né lasciare pelucchi sulla superficie asciugata.',
-          'Il formato del foglio, {sheetSize}, corrisponde al gesto quotidiano: abbastanza grande per una mano aperta, abbastanza contenuto da non sprecarne metà a ogni passaggio. I {sheets} fogli prefustellati si staccano in modo netto, uno alla volta, senza trascinare il successivo — è la microgoffratura incollata a tenere uniti i due veli, anche a carta umida.',
-          'Il confezionamento in due rotoli sotto film si ripone in verticale in un armadio di servizio e si sostituisce senza attrezzi. La carta riporta il pittogramma di idoneità al contatto alimentare: la stessa referenza passa dalla cucina all’officina senza doverne stoccare due.',
+          'Bobina di carta professionale in 100% pura cellulosa, a due veli microgoffrati e incollati. La microgoffratura aumenta la superficie di assorbimento e mantiene uniti i due veli, anche su superficie umida.',
+          'Ogni rotolo comprende {sheets} fogli prefustellati nel formato {sheetSize}, per un dosaggio preciso e un consumo controllato. La carta è idonea al contatto alimentare: una sola referenza copre i piani di lavoro e le postazioni tecniche.',
+          'Confezionamento in {rollsPerPack} rotoli sotto film, adatto allo stoccaggio in magazzino e alla sostituzione rapida. Carta certificata {fscLicence}.',
         ],
         advantages: [
           'Due veli di pura cellulosa: assorbimento immediato, senza pelucchi.',
-          'Microgoffratura incollata: i veli restano uniti, anche umidi.',
-          '{sheets} fogli prefustellati per rotolo: dosaggio netto, nessuno spreco.',
-          'Carta idonea al contatto alimentare: una sola referenza per cucina e officina.',
-          'Carta certificata {fscLicence} (dicitura riportata sulla nostra confezione).',
-          'Confezione da {rollsPerPack} rotoli: stoccaggio compatto, sostituzione immediata.',
+          'Microgoffratura incollata: tenuta dei veli allo stato umido.',
+          '{sheets} fogli prefustellati per rotolo: dosaggio preciso.',
+          'Idonea al contatto alimentare: impiego in cucina come in officina.',
+          'Carta certificata {fscLicence}.',
+          'Confezione da {rollsPerPack} rotoli: stoccaggio compatto.',
         ],
         sectors: [
           'Ristoranti, trattorie e cucine professionali',
@@ -197,18 +168,10 @@ export const products = [
           'Locali igienici e di pulizia',
         ],
         certifications: [
-          'Carta certificata {fscLicence} — dicitura FSC® MIX riportata sulla confezione del prodotto.',
-          'Idonea al contatto alimentare — pittogramma riportato sulla confezione del prodotto.',
-          'Confezione e anima riciclabili — pittogramma riportato sulla confezione del prodotto.',
+          'Carta certificata FSC® MIX, licenza C106996.',
+          'Idonea al contatto alimentare.',
+          'Confezione e anima riciclabili.',
         ],
-        notCommunicated: [
-          'Grammatura della carta',
-          'Lunghezza totale del rotolo',
-          'Diametro del rotolo e dell’anima',
-          'Dimensioni e peso del cartone, dati pallet',
-        ],
-        note:
-          'Questa referenza è confezionata sotto il nostro marchio AF LIX LOX. Le caratteristiche qui pubblicate sono quelle riportate su tale confezione: fanno fede. I dati della scheda tecnica del produttore che non si applicano alla nostra versione — a partire dal numero di fogli — non sono stati volutamente ripresi.',
         imageAlt:
           'Confezione da due bobine multiuso AF LIX LOX sotto film, etichetta «2 rotoli multiuso, 100% pura cellulosa, 2 veli, 479 fogli», codice AFL135.',
       },
@@ -221,7 +184,7 @@ export const products = [
       { k: 'sheetsPerRoll', v: { fr: '{sheets}, prédécoupées', de: '{sheets}, vorgestanzt', it: '{sheets}, prefustellati' } },
       { k: 'sheetSize', v: '{sheetSize}' },
       { k: 'ref', v: 'AFL135' },
-      { k: 'sourceRef', v: { fr: 'WALL135 (gamme Paper Wall — Roll 1000)', de: 'WALL135 (Linie Paper Wall — Roll 1000)', it: 'WALL135 (linea Paper Wall — Roll 1000)' } },
+      { k: 'sourceRef', v: { fr: 'WALL135 (gamme Paper Wall)', de: 'WALL135 (Linie Paper Wall)', it: 'WALL135 (linea Paper Wall)' } },
     ],
 
     pack: [
@@ -263,35 +226,27 @@ export const products = [
     i18n: {
       fr: {
         name: 'Essuie-mains professionnels pliés en V',
-        tagline: 'La référence des sanitaires à fort passage : une feuille, un geste.',
+        tagline:
+          'Essuie-mains deux plis en pure cellulose gaufrée collée, pliage en V intercalé. Prélèvement feuille à feuille, adapté aux sanitaires à fort passage.',
         brandLabel: 'Gamme',
         brandValue: 'Paper Wall — Realcarta',
         priceUnit: '/ carton',
-        priceNotes: [
-          '{sheetsPerCase} feuilles par carton ({packsPerCase} paquets de {sheetsPerPack}).',
-          'Soit {pricePer1000} CHF HT les 1 000 feuilles, à titre indicatif.',
-        ],
+        priceNotes: ['Soit {pricePer1000} CHF HT les 1 000 feuilles, à titre indicatif.'],
+        packaging: 'Carton de {packsPerCase} paquets · {sheetsPerCase} feuilles',
         moq: '{moqCases} cartons ({moqPacks} paquets, {moqSheets} feuilles) — {moqAmount} CHF HT',
-        highlights: [
-          'Pure cellulose',
-          '2 plis',
-          'Pliage en V intercalé',
-          '{sheetSize}',
-          'EU Ecolabel · PEFC',
-        ],
         description: [
-          'L’essuie-mains plié en V est la solution de référence des sanitaires à fort passage : une feuille, un geste, aucun contact avec la pile suivante. Les feuilles sont intercalées — en retirant la première, on présente automatiquement la suivante — ce qui réduit la consommation par rapport à un rouleau et limite les manipulations du distributeur.',
-          'Le papier appartient à la gamme Paper Wall, reconnaissable à sa trame gaufrée en briques. Les deux plis de pure cellulose y sont collés point par point : c’est ce qui donne au papier son épaisseur et sa tenue à l’humide. Une seule feuille suffit alors à sécher des mains, là où un papier plus mince en demande deux ou trois — l’économie se fait sur la consommation réelle, pas sur le prix à la feuille.',
-          'Le paquet a été pensé pour le personnel d’entretien : le système Easy Ply amorce la première feuille sans la déchirer, l’ouverture centrale « Sorriso » et l’ouverture latérale permettent de recharger le distributeur dans n’importe quelle configuration, et chaque paquet porte son propre marquage de traçabilité. Le papier est apte au contact alimentaire, ce qui autorise son emploi en zone de production comme en zone sanitaire.',
+          'Essuie-mains professionnel de la gamme Paper Wall, en pure cellulose deux plis gaufrés et collés. Le gaufrage en trame briquetée donne au papier son épaisseur et sa tenue à l’humide : une seule feuille suffit au séchage des mains.',
+          'Le pliage en V intercalé présente automatiquement la feuille suivante au prélèvement, ce qui limite la consommation et les contacts avec la pile. Format de la feuille : {sheetSize}, {sheetsPerPack} feuilles par paquet.',
+          'Le paquet intègre le système de démarrage Easy Ply, une ouverture centrale et une ouverture latérale pour la recharge du distributeur, ainsi qu’un marquage de traçabilité individuel. Papier apte au contact alimentaire, certifié EU Ecolabel et PEFC.',
         ],
         advantages: [
-          'Pliage en V intercalé : une feuille à la fois, pas de gaspillage.',
+          'Pliage en V intercalé : prélèvement feuille à feuille.',
           'Deux plis gaufrés collés : séchage en une seule feuille.',
           'Démarrage facilité Easy Ply : premier prélèvement sans déchirure.',
-          'Double ouverture, centrale « Sorriso » et latérale : recharge rapide du distributeur.',
+          'Ouverture centrale et latérale : recharge rapide du distributeur.',
           'Traçabilité imprimée sur chaque paquet.',
           'Certifié EU Ecolabel ({ecolabel}) et PEFC.',
-          'Papier apte au contact alimentaire.',
+          'Apte au contact alimentaire.',
           '{sheetsPerCase} feuilles par carton : réassort espacé.',
         ],
         sectors: [
@@ -309,46 +264,33 @@ export const products = [
           'Papier apte au contact alimentaire.',
           'Fabriqué en Italie par Realcarta S.r.l., entreprise certifiée UNI EN ISO 9001.',
         ],
-        notCommunicated: [
-          'Grammage du papier',
-          'Dimensions et poids du carton',
-          'Références des distributeurs compatibles',
-        ],
         imageAlt:
           'Carton Paper Wall orange et blanc des essuie-mains pliés en V, référence 0491, mentions 100 % pure cellulose, 2 plis, 20,5 × 21 cm, EU Ecolabel et PEFC.',
       },
 
       de: {
         name: 'Papierhandtücher mit V-Falz',
-        tagline: 'Der Standard für stark frequentierte Sanitärbereiche: ein Blatt, ein Griff.',
+        tagline:
+          'Zweilagiges Papierhandtuch aus reinem Zellstoff, geprägt und verklebt, mit ineinandergelegtem V-Falz. Entnahme Blatt für Blatt, ausgelegt auf stark frequentierte Sanitärbereiche.',
         brandLabel: 'Linie',
         brandValue: 'Paper Wall — Realcarta',
         priceUnit: '/ Karton',
-        priceNotes: [
-          '{sheetsPerCase} Blatt pro Karton ({packsPerCase} Packungen à {sheetsPerPack}).',
-          'Das entspricht {pricePer1000} CHF exkl. MwSt. pro 1 000 Blatt, als Richtwert.',
-        ],
+        priceNotes: ['Das entspricht {pricePer1000} CHF exkl. MwSt. pro 1 000 Blatt, als Richtwert.'],
+        packaging: 'Karton mit {packsPerCase} Packungen · {sheetsPerCase} Blatt',
         moq: '{moqCases} Kartons ({moqPacks} Packungen, {moqSheets} Blatt) — {moqAmount} CHF exkl. MwSt.',
-        highlights: [
-          'Reiner Zellstoff',
-          '2 Lagen',
-          'V-Falz, ineinandergelegt',
-          '{sheetSize}',
-          'EU Ecolabel · PEFC',
-        ],
         description: [
-          'Das Papierhandtuch mit V-Falz ist die Referenzlösung für stark frequentierte Sanitärbereiche: ein Blatt, ein Griff, kein Kontakt mit dem darunterliegenden Stapel. Die Blätter sind ineinandergelegt — beim Entnehmen des ersten rückt das nächste automatisch nach —, was den Verbrauch gegenüber einer Rolle senkt und das Hantieren am Spender begrenzt.',
-          'Das Papier gehört zur Linie Paper Wall, erkennbar an ihrer Prägung im Ziegelmuster. Die beiden Lagen aus reinem Zellstoff sind Punkt für Punkt verklebt: Das verleiht dem Papier seine Dicke und seine Nassfestigkeit. Ein einziges Blatt genügt dann zum Händetrocknen, wo ein dünneres Papier zwei oder drei verlangt — gespart wird beim tatsächlichen Verbrauch, nicht am Blattpreis.',
-          'Die Packung ist auf das Reinigungspersonal zugeschnitten: Das System Easy Ply zieht das erste Blatt an, ohne es zu zerreissen, die zentrale Öffnung «Sorriso» und die seitliche Öffnung erlauben das Nachfüllen des Spenders in jeder Einbaulage, und jede Packung trägt ihre eigene Rückverfolgbarkeitskennzeichnung. Das Papier ist für Lebensmittelkontakt geeignet und darf damit sowohl im Produktions- als auch im Sanitärbereich eingesetzt werden.',
+          'Professionelles Papierhandtuch der Linie Paper Wall, aus reinem Zellstoff, zweilagig, geprägt und verklebt. Die Prägung im Ziegelmuster verleiht dem Papier Dicke und Nassfestigkeit: Ein einziges Blatt genügt zum Händetrocknen.',
+          'Der ineinandergelegte V-Falz bringt bei der Entnahme automatisch das nächste Blatt nach und begrenzt so Verbrauch und Kontakt mit dem Stapel. Blattformat: {sheetSize}, {sheetsPerPack} Blatt pro Packung.',
+          'Die Packung verfügt über das Startsystem Easy Ply, eine zentrale und eine seitliche Öffnung zum Nachfüllen des Spenders sowie eine individuelle Rückverfolgbarkeitskennzeichnung. Papier für Lebensmittelkontakt geeignet, zertifiziert nach EU Ecolabel und PEFC.',
         ],
         advantages: [
-          'V-Falz, ineinandergelegt: ein Blatt nach dem anderen, ohne Verschwendung.',
+          'Ineinandergelegter V-Falz: Entnahme Blatt für Blatt.',
           'Zwei geprägte, verklebte Lagen: Trocknen mit einem einzigen Blatt.',
           'Erleichterter Start mit Easy Ply: erste Entnahme ohne Einreissen.',
-          'Doppelte Öffnung, zentral «Sorriso» und seitlich: schnelles Nachfüllen des Spenders.',
+          'Zentrale und seitliche Öffnung: schnelles Nachfüllen des Spenders.',
           'Rückverfolgbarkeit auf jeder einzelnen Packung aufgedruckt.',
           'Zertifiziert nach EU Ecolabel ({ecolabel}) und PEFC.',
-          'Papier für Lebensmittelkontakt geeignet.',
+          'Für Lebensmittelkontakt geeignet.',
           '{sheetsPerCase} Blatt pro Karton: seltener nachbestellen.',
         ],
         sectors: [
@@ -366,46 +308,33 @@ export const products = [
           'Papier für Lebensmittelkontakt geeignet.',
           'Hergestellt in Italien von Realcarta S.r.l., Unternehmen zertifiziert nach UNI EN ISO 9001.',
         ],
-        notCommunicated: [
-          'Flächengewicht des Papiers',
-          'Kartonmasse und -gewicht',
-          'Referenzen kompatibler Spender',
-        ],
         imageAlt:
           'Orange-weisser Paper-Wall-Karton der Papierhandtücher mit V-Falz, Referenz 0491, Angaben 100 % reiner Zellstoff, 2 Lagen, 20,5 × 21 cm, EU Ecolabel und PEFC.',
       },
 
       it: {
         name: 'Asciugamani di carta piegati a V',
-        tagline: 'Lo standard dei servizi igienici ad alto traffico: un foglio, un gesto.',
+        tagline:
+          'Asciugamani a due veli in pura cellulosa goffrata e incollata, con piegatura a V intercalata. Prelievo foglio per foglio, adatto ai servizi igienici ad alto traffico.',
         brandLabel: 'Linea',
         brandValue: 'Paper Wall — Realcarta',
         priceUnit: '/ cartone',
-        priceNotes: [
-          '{sheetsPerCase} fogli per cartone ({packsPerCase} confezioni da {sheetsPerPack}).',
-          'Pari a {pricePer1000} CHF IVA esclusa ogni 1 000 fogli, a titolo indicativo.',
-        ],
+        priceNotes: ['Pari a {pricePer1000} CHF IVA esclusa ogni 1 000 fogli, a titolo indicativo.'],
+        packaging: 'Cartone da {packsPerCase} confezioni · {sheetsPerCase} fogli',
         moq: '{moqCases} cartoni ({moqPacks} confezioni, {moqSheets} fogli) — {moqAmount} CHF IVA esclusa',
-        highlights: [
-          'Pura cellulosa',
-          '2 veli',
-          'Piegatura a V intercalata',
-          '{sheetSize}',
-          'EU Ecolabel · PEFC',
-        ],
         description: [
-          'L’asciugamani piegato a V è la soluzione di riferimento per i servizi igienici ad alto traffico: un foglio, un gesto, nessun contatto con la pila sottostante. I fogli sono intercalati — togliendo il primo si presenta automaticamente il successivo — il che riduce il consumo rispetto a un rotolo e limita le manipolazioni del dispenser.',
-          'La carta appartiene alla linea Paper Wall, riconoscibile per la sua trama goffrata a mattoncino. I due veli di pura cellulosa sono incollati punto per punto: è questo a dare alla carta il suo spessore e la sua tenuta a umido. Un solo foglio basta allora ad asciugare le mani, là dove una carta più sottile ne richiede due o tre — il risparmio si fa sul consumo reale, non sul prezzo al foglio.',
-          'La confezione è pensata per il personale addetto alle pulizie: il sistema Easy Ply avvia il primo foglio senza strapparlo, l’apertura centrale «Sorriso» e l’apertura laterale permettono di ricaricare il dispenser in qualsiasi configurazione, e ogni confezione riporta la propria marcatura di tracciabilità. La carta è idonea al contatto alimentare, il che ne autorizza l’impiego tanto in zona di produzione quanto in zona igienica.',
+          'Asciugamani professionale della linea Paper Wall, in pura cellulosa a due veli goffrati e incollati. La goffratura a mattoncino conferisce alla carta spessore e tenuta a umido: un solo foglio basta ad asciugare le mani.',
+          'La piegatura a V intercalata presenta automaticamente il foglio successivo al prelievo, limitando il consumo e i contatti con la pila. Formato del foglio: {sheetSize}, {sheetsPerPack} fogli per confezione.',
+          'La confezione integra il sistema di avvio Easy Ply, un’apertura centrale e un’apertura laterale per la ricarica del dispenser, oltre a una marcatura di tracciabilità individuale. Carta idonea al contatto alimentare, certificata EU Ecolabel e PEFC.',
         ],
         advantages: [
-          'Piegatura a V intercalata: un foglio alla volta, nessuno spreco.',
+          'Piegatura a V intercalata: prelievo foglio per foglio.',
           'Due veli goffrati incollati: asciugatura con un solo foglio.',
           'Avvio facilitato con Easy Ply: primo prelievo senza strappi.',
-          'Doppia apertura, centrale «Sorriso» e laterale: ricarica rapida del dispenser.',
+          'Apertura centrale e laterale: ricarica rapida del dispenser.',
           'Tracciabilità stampata su ogni singola confezione.',
           'Certificato EU Ecolabel ({ecolabel}) e PEFC.',
-          'Carta idonea al contatto alimentare.',
+          'Idonea al contatto alimentare.',
           '{sheetsPerCase} fogli per cartone: riassortimento più diradato.',
         ],
         sectors: [
@@ -423,11 +352,6 @@ export const products = [
           'Carta idonea al contatto alimentare.',
           'Prodotto in Italia da Realcarta S.r.l., azienda certificata UNI EN ISO 9001.',
         ],
-        notCommunicated: [
-          'Grammatura della carta',
-          'Dimensioni e peso del cartone',
-          'Codici dei dispenser compatibili',
-        ],
         imageAlt:
           'Cartone Paper Wall arancione e bianco degli asciugamani piegati a V, codice 0491, diciture 100% pura cellulosa, 2 veli, 20,5 × 21 cm, EU Ecolabel e PEFC.',
       },
@@ -436,7 +360,7 @@ export const products = [
     specs: [
       { k: 'composition', v: { fr: 'Pure cellulose', de: 'Reiner Zellstoff', it: 'Pura cellulosa' } },
       { k: 'plies', v: '2' },
-      { k: 'finish', v: { fr: 'Gaufré collé — trame Paper Wall « à briques »', de: 'Geprägt und verklebt — Paper-Wall-Ziegelmuster', it: 'Goffrata incollata — trama Paper Wall «a mattoncino»' } },
+      { k: 'finish', v: { fr: 'Gaufré collé — trame Paper Wall', de: 'Geprägt und verklebt — Paper-Wall-Prägung', it: 'Goffrata incollata — trama Paper Wall' } },
       { k: 'fold', v: { fr: 'En V, feuilles intercalées', de: 'V-Falz, Blätter ineinandergelegt', it: 'A V, fogli intercalati' } },
       { k: 'sheetSize', v: '{sheetSize}' },
       { k: 'sheetsPerPack', v: '{sheetsPerPack}' },
@@ -486,33 +410,25 @@ export const products = [
     i18n: {
       fr: {
         name: 'Serviettes de table Calipso Professional',
-        tagline: 'Le format 33 × 33 de la restauration, en finition lisse qui plie net.',
+        tagline:
+          'Serviette de table {size}, deux plis en cellulose extra, finition lisse. Format standard de la restauration, pliage net et aspect soigné sur table dressée.',
         brandLabel: 'Gamme',
         brandValue: 'Calipso® Professional — ligne Roll Suffy, Realcarta',
         priceUnit: '/ carton',
-        priceNotes: [
-          'Soit {pricePerPack} CHF HT le paquet de {napkinsPerPack} serviettes, à titre indicatif.',
-          '{napkinsPerCase} serviettes par carton ({packsPerCase} paquets de {napkinsPerPack}).',
-        ],
+        priceNotes: ['Soit {pricePerPack} CHF HT le paquet de {napkinsPerPack} serviettes, à titre indicatif.'],
+        packaging: 'Carton de {packsPerCase} paquets · {napkinsPerCase} serviettes',
         moq: '{moqCases} cartons ({moqPacks} paquets, {moqNapkins} serviettes) — {moqAmount} CHF HT',
-        highlights: [
-          '100 % cellulose extra',
-          '2 plis',
-          'Finition lisse',
-          '{size}',
-          'Contact alimentaire',
-        ],
         description: [
-          'La serviette Calipso Professional est une serviette de table de restauration au format standard {size} : celui qui se plie en quatre dans un rond de serviette comme il se pose à plat sous un verre, et qui ne demande donc aucune adaptation du dressage existant.',
-          'Deux plis de cellulose extra, finition lisse : la serviette reste blanche, mate et régulière, sans grain apparent. C’est ce qui la distingue d’une serviette gaufrée — plus épaisse, mais moins nette sur une table dressée. La finition lisse a un second avantage, pratique celui-là : elle plie net. Le pli tient sans rebondir, ce qui change tout quand il faut en préparer deux cents avant le service.',
-          'Les serviettes sont pré-emballées mécaniquement par {napkinsPerPack} : le paquet n’est jamais ouvert à la main avant d’arriver en salle. Le papier est apte au contact alimentaire et le carton de {napkinsPerCase} serviettes couvre plusieurs semaines de service dans un établissement de taille moyenne.',
+          'Serviette de table professionnelle Calipso Professional, ligne Roll Suffy, au format standard {size}. Deux plis de cellulose extra assurent la tenue en main et l’absence de transparence.',
+          'La finition lisse donne un aspect mat et régulier, adapté à une table dressée, et permet un pliage net qui se maintient — ce qui la distingue des serviettes gaufrées.',
+          'Les serviettes sont pré-emballées mécaniquement par {napkinsPerPack}. Le papier est apte au contact alimentaire. Carton de {packsPerCase} paquets, soit {napkinsPerCase} serviettes.',
         ],
         advantages: [
-          'Format {size}, le standard de la restauration.',
+          'Format {size} : standard de la restauration.',
           'Deux plis de cellulose extra : tenue en main, pas de transparence.',
-          'Finition lisse : pliage net, aspect soigné sur table dressée.',
+          'Finition lisse : pliage net et aspect soigné.',
           'Paquets de {napkinsPerPack}, pré-emballés mécaniquement.',
-          'Papier apte au contact alimentaire.',
+          'Apte au contact alimentaire.',
           '{napkinsPerCase} serviettes par carton : réassort espacé.',
         ],
         sectors: [
@@ -525,14 +441,9 @@ export const products = [
           'Food trucks et vente à emporter',
         ],
         certifications: [
-          'Papier apte au contact alimentaire — pictogramme porté par l’emballage du produit.',
-          'Emballage recyclable — pictogramme porté par l’emballage du produit.',
+          'Papier apte au contact alimentaire.',
+          'Emballage recyclable.',
           'Produit en Italie par Realcarta S.r.l., entreprise certifiée UNI EN ISO 9001.',
-        ],
-        notCommunicated: [
-          'Grammage du papier',
-          'Dimensions et poids du carton',
-          'Certification forestière (FSC ou PEFC) pour cette référence',
         ],
         imageAlt:
           'Paquet de 100 serviettes de table Calipso Professional 33 × 33, ligne Roll Suffy, emballage bleu, mentions 2 plis et 100 % cellulose extra, code PERE0012.',
@@ -540,33 +451,25 @@ export const products = [
 
       de: {
         name: 'Servietten Calipso Professional',
-        tagline: 'Das Gastronomieformat 33 × 33, glatt verarbeitet und mit sauberem Bruch.',
+        tagline:
+          'Serviette im Format {size}, zweilagig aus Extra-Zellstoff, glatt verarbeitet. Standardformat der Gastronomie, sauberer Bruch und gepflegtes Bild auf dem gedeckten Tisch.',
         brandLabel: 'Linie',
         brandValue: 'Calipso® Professional — Linie Roll Suffy, Realcarta',
         priceUnit: '/ Karton',
-        priceNotes: [
-          'Das entspricht {pricePerPack} CHF exkl. MwSt. pro Packung mit {napkinsPerPack} Servietten, als Richtwert.',
-          '{napkinsPerCase} Servietten pro Karton ({packsPerCase} Packungen à {napkinsPerPack}).',
-        ],
+        priceNotes: ['Das entspricht {pricePerPack} CHF exkl. MwSt. pro Packung mit {napkinsPerPack} Servietten, als Richtwert.'],
+        packaging: 'Karton mit {packsPerCase} Packungen · {napkinsPerCase} Servietten',
         moq: '{moqCases} Kartons ({moqPacks} Packungen, {moqNapkins} Servietten) — {moqAmount} CHF exkl. MwSt.',
-        highlights: [
-          '100 % Extra-Zellstoff',
-          '2 Lagen',
-          'Glatte Verarbeitung',
-          '{size}',
-          'Lebensmittelkontakt',
-        ],
         description: [
-          'Die Serviette Calipso Professional ist eine Gastronomieserviette im Standardformat {size}: jenem, das sich zu viert in einen Serviettenring falten lässt und ebenso flach unter ein Glas legt — und das deshalb keine Anpassung des bestehenden Gedecks verlangt.',
-          'Zwei Lagen Extra-Zellstoff, glatte Verarbeitung: Die Serviette bleibt weiss, matt und gleichmässig, ohne sichtbare Körnung. Das unterscheidet sie von einer geprägten Serviette — dicker, aber auf einem gedeckten Tisch weniger klar. Die glatte Verarbeitung hat einen zweiten, praktischen Vorteil: Sie bricht sauber. Der Bruch hält, ohne zurückzufedern, und das macht den Unterschied, wenn vor dem Service zweihundert Stück vorzubereiten sind.',
-          'Die Servietten werden maschinell zu je {napkinsPerPack} Stück vorverpackt: Die Packung wird vor dem Einsatz im Service nie von Hand geöffnet. Das Papier ist für Lebensmittelkontakt geeignet, und der Karton mit {napkinsPerCase} Servietten deckt in einem mittelgrossen Betrieb mehrere Servicewochen ab.',
+          'Professionelle Gastronomieserviette Calipso Professional, Linie Roll Suffy, im Standardformat {size}. Zwei Lagen Extra-Zellstoff sorgen für Griffigkeit und verhindern Durchscheinen.',
+          'Die glatte Verarbeitung ergibt ein mattes, gleichmässiges Erscheinungsbild für den gedeckten Tisch und einen sauberen Bruch, der hält — darin unterscheidet sie sich von geprägten Servietten.',
+          'Die Servietten werden maschinell zu je {napkinsPerPack} Stück vorverpackt. Das Papier ist für Lebensmittelkontakt geeignet. Karton mit {packsPerCase} Packungen, also {napkinsPerCase} Servietten.',
         ],
         advantages: [
-          'Format {size}, der Standard der Gastronomie.',
+          'Format {size}: Standard der Gastronomie.',
           'Zwei Lagen Extra-Zellstoff: griffig, nicht durchscheinend.',
-          'Glatte Verarbeitung: sauberer Bruch, gepflegtes Bild auf dem gedeckten Tisch.',
+          'Glatte Verarbeitung: sauberer Bruch, gepflegtes Erscheinungsbild.',
           'Packungen zu {napkinsPerPack} Stück, maschinell vorverpackt.',
-          'Papier für Lebensmittelkontakt geeignet.',
+          'Für Lebensmittelkontakt geeignet.',
           '{napkinsPerCase} Servietten pro Karton: seltener nachbestellen.',
         ],
         sectors: [
@@ -579,14 +482,9 @@ export const products = [
           'Food Trucks und Take-away',
         ],
         certifications: [
-          'Papier für Lebensmittelkontakt geeignet — Piktogramm auf der Produktverpackung.',
-          'Verpackung recycelbar — Piktogramm auf der Produktverpackung.',
+          'Papier für Lebensmittelkontakt geeignet.',
+          'Verpackung recycelbar.',
           'Hergestellt in Italien von Realcarta S.r.l., Unternehmen zertifiziert nach UNI EN ISO 9001.',
-        ],
-        notCommunicated: [
-          'Flächengewicht des Papiers',
-          'Kartonmasse und -gewicht',
-          'Waldzertifizierung (FSC oder PEFC) für diese Referenz',
         ],
         imageAlt:
           'Packung mit 100 Servietten Calipso Professional 33 × 33, Linie Roll Suffy, blaue Verpackung, Angaben 2 Lagen und 100 % Extra-Zellstoff, Code PERE0012.',
@@ -594,33 +492,25 @@ export const products = [
 
       it: {
         name: 'Tovaglioli Calipso Professional',
-        tagline: 'Il formato 33 × 33 della ristorazione, in finitura liscia che piega netto.',
+        tagline:
+          'Tovagliolo da tavola {size}, a due veli in cellulosa extra, finitura liscia. Formato standard della ristorazione, piega netta e resa curata sulla tavola apparecchiata.',
         brandLabel: 'Linea',
         brandValue: 'Calipso® Professional — linea Roll Suffy, Realcarta',
         priceUnit: '/ cartone',
-        priceNotes: [
-          'Pari a {pricePerPack} CHF IVA esclusa a confezione da {napkinsPerPack} tovaglioli, a titolo indicativo.',
-          '{napkinsPerCase} tovaglioli per cartone ({packsPerCase} confezioni da {napkinsPerPack}).',
-        ],
+        priceNotes: ['Pari a {pricePerPack} CHF IVA esclusa a confezione da {napkinsPerPack} tovaglioli, a titolo indicativo.'],
+        packaging: 'Cartone da {packsPerCase} confezioni · {napkinsPerCase} tovaglioli',
         moq: '{moqCases} cartoni ({moqPacks} confezioni, {moqNapkins} tovaglioli) — {moqAmount} CHF IVA esclusa',
-        highlights: [
-          '100% cellulosa extra',
-          '2 veli',
-          'Finitura liscia',
-          '{size}',
-          'Contatto alimentare',
-        ],
         description: [
-          'Il tovagliolo Calipso Professional è un tovagliolo da tavola per la ristorazione nel formato standard {size}: quello che si piega in quattro dentro un anello portatovagliolo così come si posa disteso sotto un bicchiere, e che non richiede quindi alcun adattamento della mise en place esistente.',
-          'Due veli di cellulosa extra, finitura liscia: il tovagliolo resta bianco, opaco e regolare, senza grana apparente. È ciò che lo distingue da un tovagliolo goffrato — più spesso, ma meno netto su una tavola apparecchiata. La finitura liscia ha un secondo vantaggio, pratico: piega netto. La piega tiene senza tornare indietro, e questo cambia tutto quando se ne devono preparare duecento prima del servizio.',
-          'I tovaglioli sono preincartati meccanicamente da {napkinsPerPack}: la confezione non viene mai aperta a mano prima di arrivare in sala. La carta è idonea al contatto alimentare e il cartone da {napkinsPerCase} tovaglioli copre diverse settimane di servizio in un locale di media dimensione.',
+          'Tovagliolo da tavola professionale Calipso Professional, linea Roll Suffy, nel formato standard {size}. Due veli di cellulosa extra garantiscono tenuta in mano e assenza di trasparenza.',
+          'La finitura liscia dà un aspetto opaco e regolare, adatto alla tavola apparecchiata, e consente una piega netta che si mantiene — ciò che lo distingue dai tovaglioli goffrati.',
+          'I tovaglioli sono preincartati meccanicamente da {napkinsPerPack}. La carta è idonea al contatto alimentare. Cartone da {packsPerCase} confezioni, pari a {napkinsPerCase} tovaglioli.',
         ],
         advantages: [
-          'Formato {size}, lo standard della ristorazione.',
+          'Formato {size}: standard della ristorazione.',
           'Due veli di cellulosa extra: tenuta in mano, nessuna trasparenza.',
-          'Finitura liscia: piega netta, resa curata sulla tavola apparecchiata.',
+          'Finitura liscia: piega netta e resa curata.',
           'Confezioni da {napkinsPerPack}, preincartate meccanicamente.',
-          'Carta idonea al contatto alimentare.',
+          'Idonea al contatto alimentare.',
           '{napkinsPerCase} tovaglioli per cartone: riassortimento più diradato.',
         ],
         sectors: [
@@ -633,14 +523,9 @@ export const products = [
           'Food truck e asporto',
         ],
         certifications: [
-          'Carta idonea al contatto alimentare — pittogramma riportato sulla confezione del prodotto.',
-          'Confezione riciclabile — pittogramma riportato sulla confezione del prodotto.',
+          'Carta idonea al contatto alimentare.',
+          'Confezione riciclabile.',
           'Prodotto in Italia da Realcarta S.r.l., azienda certificata UNI EN ISO 9001.',
-        ],
-        notCommunicated: [
-          'Grammatura della carta',
-          'Dimensioni e peso del cartone',
-          'Certificazione forestale (FSC o PEFC) per questa referenza',
         ],
         imageAlt:
           'Confezione da 100 tovaglioli Calipso Professional 33 × 33, linea Roll Suffy, confezione azzurra, diciture 2 veli e 100% cellulosa extra, codice PERE0012.',
@@ -699,34 +584,29 @@ export const products = [
     i18n: {
       fr: {
         name: 'Draps d’examen médicaux professionnels',
-        tagline: 'Rouleau {rollLength} m × {rollWidth} cm, emballé individuellement, certifié EU Ecolabel.',
+        tagline:
+          'Drap d’examen en pure cellulose deux plis, gaufré et collé, rouleau de {rollLength} m × {rollWidth} cm. Chaque rouleau est emballé individuellement et le papier est certifié EU Ecolabel.',
         brandLabel: 'Gamme',
         brandValue: 'Paper Wall — ligne médicale, Realcarta',
         priceUnit: '/ rouleau',
         priceNotes: [
           '{pricePerCase} CHF HT le carton de {rollsPerCase} rouleaux.',
-          'Les rouleaux ne sont pas vendus à l’unité : la commande se fait par carton.',
+          'La commande se fait par carton : les rouleaux ne sont pas vendus à l’unité.',
         ],
+        packaging: 'Carton de {rollsPerCase} rouleaux · {metersPerCase} mètres',
         moq: '{moqCases} cartons ({moqRolls} rouleaux, {moqMeters} mètres) — {moqAmount} CHF HT',
-        highlights: [
-          'Pure cellulose',
-          '2 plis',
-          'Gaufré collé',
-          '{rollLength} m × {rollWidth} cm',
-          'EU Ecolabel',
-        ],
         description: [
-          'Le drap d’examen protège la table entre deux patients. C’est un geste d’hygiène visible — celui que le patient suivant remarque en entrant dans la salle — et c’est aussi ce qui évite le nettoyage complet de la surface après chaque consultation.',
-          'Le rouleau mesure {rollWidth} cm de large et {rollLength} mètres de long : la largeur couvre une table d’examen standard, la longueur représente plusieurs dizaines de patients avant le changement de rouleau. Le papier est en pure cellulose deux plis, gaufré et collé : il absorbe sans se percer et ne colle pas à la peau, ce qui compte sur une table de soin où le patient reste allongé plusieurs minutes. Les deux plis restent solidaires lorsqu’on déroule, même en tirant d’une seule main.',
-          'Chaque rouleau est emballé individuellement. Il reste donc propre dans le stock et jusqu’à sa mise en place — c’est précisément ce qu’on attend d’un consommable de cabinet, où le rouleau de réserve attend parfois plusieurs semaines dans un placard. Le papier est certifié EU Ecolabel.',
+          'Drap d’examen professionnel de la ligne médicale Paper Wall, destiné à la protection des tables de soin et d’examen. Rouleau de {rollLength} mètres sur {rollWidth} cm de largeur, dimension adaptée aux tables d’examen standard.',
+          'Le papier est en pure cellulose deux plis, gaufré et collé : il absorbe sans se percer, ne colle pas à la peau et conserve la cohésion de ses plis au déroulage.',
+          'Chaque rouleau est emballé individuellement, ce qui préserve son état en réserve jusqu’à la mise en place. Carton de {rollsPerCase} rouleaux, soit {metersPerCase} mètres. Papier certifié EU Ecolabel.',
         ],
         advantages: [
-          'Rouleau {rollLength} m × {rollWidth} cm : couvre une table d’examen standard.',
-          'Deux plis gaufrés collés : absorbe sans percer, ne colle pas à la peau.',
-          'Chaque rouleau emballé individuellement : hygiène préservée en stock.',
-          'Pure cellulose : papier doux au contact, sans peluches.',
+          'Rouleau {rollLength} m × {rollWidth} cm : adapté aux tables d’examen standard.',
+          'Deux plis gaufrés collés : absorption sans perforation.',
+          'Rouleaux emballés individuellement : hygiène préservée en réserve.',
+          'Pure cellulose : contact doux, sans peluches.',
           'Certifié EU Ecolabel.',
-          'Carton de {rollsPerCase} rouleaux, soit {metersPerCase} mètres de papier.',
+          'Carton de {rollsPerCase} rouleaux, soit {metersPerCase} mètres.',
         ],
         sectors: [
           'Cabinets médicaux et cliniques',
@@ -741,49 +621,37 @@ export const products = [
           'EU Ecolabel.',
           'Papier en pure cellulose, recyclable.',
           'Fabriqué en Italie par Realcarta S.r.l., entreprise certifiée UNI EN ISO 9001.',
+          'Papier de protection à usage unique. Produit non stérile, non présenté comme dispositif médical.',
         ],
-        notCommunicated: [
-          'Prédécoupe et format des feuilles prédécoupées',
-          'Grammage du papier',
-          'Diamètre du rouleau et du mandrin',
-          'Dimensions et poids du carton',
-        ],
-        note:
-          'Papier de protection à usage unique. Le fabricant ne présente pas cette référence comme un produit stérile ni comme un dispositif médical certifié, et nous ne la présentons pas davantage comme tel.',
         imageAlt:
           'Rouleau de drap d’examen médical blanc posé à côté de son carton, le carton portant un pictogramme bleu représentant un rouleau déroulé sur une table d’examen.',
       },
 
       de: {
         name: 'Medizinische Ärzterollen',
-        tagline: 'Rolle {rollLength} m × {rollWidth} cm, einzeln verpackt, EU-Ecolabel-zertifiziert.',
+        tagline:
+          'Ärzterolle aus zweilagigem reinem Zellstoff, geprägt und verklebt, Rolle {rollLength} m × {rollWidth} cm. Jede Rolle ist einzeln verpackt, das Papier ist EU-Ecolabel-zertifiziert.',
         brandLabel: 'Linie',
         brandValue: 'Paper Wall — Medizinlinie, Realcarta',
         priceUnit: '/ Rolle',
         priceNotes: [
           '{pricePerCase} CHF exkl. MwSt. pro Karton mit {rollsPerCase} Rollen.',
-          'Die Rollen werden nicht einzeln verkauft: Die Bestellung erfolgt kartonweise.',
+          'Die Bestellung erfolgt kartonweise: Einzelrollen werden nicht verkauft.',
         ],
+        packaging: 'Karton mit {rollsPerCase} Rollen · {metersPerCase} Meter',
         moq: '{moqCases} Kartons ({moqRolls} Rollen, {moqMeters} Meter) — {moqAmount} CHF exkl. MwSt.',
-        highlights: [
-          'Reiner Zellstoff',
-          '2 Lagen',
-          'Geprägt und verklebt',
-          '{rollLength} m × {rollWidth} cm',
-          'EU Ecolabel',
-        ],
         description: [
-          'Die Ärzterolle schützt die Liege zwischen zwei Patientinnen und Patienten. Das ist eine sichtbare Hygienegeste — jene, welche die nächste Person beim Betreten des Raums bemerkt — und sie erspart zugleich die vollständige Reinigung der Fläche nach jeder Konsultation.',
-          'Die Rolle misst {rollWidth} cm in der Breite und {rollLength} Meter in der Länge: Die Breite deckt eine Standard-Untersuchungsliege ab, die Länge entspricht mehreren Dutzend Behandlungen bis zum Rollenwechsel. Das Papier besteht aus zwei Lagen reinem Zellstoff, geprägt und verklebt: Es saugt auf, ohne durchzureissen, und klebt nicht auf der Haut — was zählt, wenn eine Person mehrere Minuten auf der Liege verbringt. Die beiden Lagen bleiben beim Abrollen verbunden, auch wenn einhändig gezogen wird.',
-          'Jede Rolle ist einzeln verpackt. Sie bleibt damit im Lager und bis zum Einsetzen sauber — genau das erwartet man von einem Praxisverbrauchsmaterial, bei dem die Reserverolle mitunter wochenlang im Schrank wartet. Das Papier ist EU-Ecolabel-zertifiziert.',
+          'Professionelle Ärzterolle der Medizinlinie Paper Wall, für den Schutz von Behandlungs- und Untersuchungsliegen. Rolle von {rollLength} Metern Länge und {rollWidth} cm Breite, abgestimmt auf Standard-Untersuchungsliegen.',
+          'Das Papier besteht aus zwei Lagen reinem Zellstoff, geprägt und verklebt: Es saugt auf, ohne durchzureissen, klebt nicht auf der Haut und behält beim Abrollen den Verbund seiner Lagen.',
+          'Jede Rolle ist einzeln verpackt und bleibt damit im Lager bis zum Einsetzen unversehrt. Karton mit {rollsPerCase} Rollen, also {metersPerCase} Meter. Papier EU-Ecolabel-zertifiziert.',
         ],
         advantages: [
-          'Rolle {rollLength} m × {rollWidth} cm: deckt eine Standard-Untersuchungsliege ab.',
-          'Zwei geprägte, verklebte Lagen: saugt auf, ohne durchzureissen, klebt nicht auf der Haut.',
-          'Jede Rolle einzeln verpackt: Hygiene bleibt im Lager gewahrt.',
-          'Reiner Zellstoff: weich im Kontakt, fusselfrei.',
+          'Rolle {rollLength} m × {rollWidth} cm: abgestimmt auf Standard-Untersuchungsliegen.',
+          'Zwei geprägte, verklebte Lagen: Saugfähigkeit ohne Durchreissen.',
+          'Einzeln verpackte Rollen: Hygiene bleibt im Lager gewahrt.',
+          'Reiner Zellstoff: weicher Kontakt, fusselfrei.',
           'EU-Ecolabel-zertifiziert.',
-          'Karton mit {rollsPerCase} Rollen, also {metersPerCase} Meter Papier.',
+          'Karton mit {rollsPerCase} Rollen, also {metersPerCase} Meter.',
         ],
         sectors: [
           'Arztpraxen und Kliniken',
@@ -798,49 +666,37 @@ export const products = [
           'EU Ecolabel.',
           'Papier aus reinem Zellstoff, recycelbar.',
           'Hergestellt in Italien von Realcarta S.r.l., Unternehmen zertifiziert nach UNI EN ISO 9001.',
+          'Schutzpapier zum einmaligen Gebrauch. Nicht steril, kein zertifiziertes Medizinprodukt.',
         ],
-        notCommunicated: [
-          'Perforation und Format der vorgestanzten Blätter',
-          'Flächengewicht des Papiers',
-          'Rollen- und Hülsendurchmesser',
-          'Kartonmasse und -gewicht',
-        ],
-        note:
-          'Schutzpapier zum einmaligen Gebrauch. Der Hersteller führt diese Referenz weder als steriles Produkt noch als zertifiziertes Medizinprodukt, und wir stellen sie ebenso wenig als solches dar.',
         imageAlt:
           'Weisse medizinische Ärzterolle neben ihrem Karton, der Karton mit einem blauen Piktogramm einer auf einer Untersuchungsliege abgerollten Papierbahn.',
       },
 
       it: {
         name: 'Lenzuolini medici professionali',
-        tagline: 'Rotolo {rollLength} m × {rollWidth} cm, confezionato singolarmente, certificato EU Ecolabel.',
+        tagline:
+          'Lenzuolino in pura cellulosa a due veli, goffrato e incollato, rotolo da {rollLength} m × {rollWidth} cm. Ogni rotolo è confezionato singolarmente e la carta è certificata EU Ecolabel.',
         brandLabel: 'Linea',
         brandValue: 'Paper Wall — linea medica, Realcarta',
         priceUnit: '/ rotolo',
         priceNotes: [
           '{pricePerCase} CHF IVA esclusa il cartone da {rollsPerCase} rotoli.',
-          'I rotoli non si vendono singolarmente: l’ordine si effettua a cartone.',
+          'L’ordine si effettua a cartone: i rotoli non si vendono singolarmente.',
         ],
+        packaging: 'Cartone da {rollsPerCase} rotoli · {metersPerCase} metri',
         moq: '{moqCases} cartoni ({moqRolls} rotoli, {moqMeters} metri) — {moqAmount} CHF IVA esclusa',
-        highlights: [
-          'Pura cellulosa',
-          '2 veli',
-          'Goffrata incollata',
-          '{rollLength} m × {rollWidth} cm',
-          'EU Ecolabel',
-        ],
         description: [
-          'Il lenzuolino protegge il lettino tra un paziente e l’altro. È un gesto d’igiene visibile — quello che il paziente successivo nota entrando nella stanza — ed è anche ciò che evita la pulizia completa della superficie dopo ogni visita.',
-          'Il rotolo misura {rollWidth} cm di altezza e {rollLength} metri di lunghezza: l’altezza copre un lettino da visita standard, la lunghezza corrisponde a diverse decine di pazienti prima del cambio rotolo. La carta è in pura cellulosa a due veli, goffrata e incollata: assorbe senza bucarsi e non si attacca alla pelle, aspetto che conta su un lettino dove il paziente resta disteso diversi minuti. I due veli restano uniti durante lo svolgimento, anche tirando con una sola mano.',
-          'Ogni rotolo è confezionato singolarmente. Resta quindi pulito in magazzino e fino alla messa in opera — esattamente ciò che si chiede a un materiale di consumo da studio, dove il rotolo di scorta attende talvolta settimane in un armadio. La carta è certificata EU Ecolabel.',
+          'Lenzuolino professionale della linea medica Paper Wall, destinato alla protezione dei lettini da cura e da visita. Rotolo da {rollLength} metri per {rollWidth} cm di altezza, dimensione adatta ai lettini da visita standard.',
+          'La carta è in pura cellulosa a due veli, goffrata e incollata: assorbe senza bucarsi, non si attacca alla pelle e mantiene la coesione dei veli durante lo svolgimento.',
+          'Ogni rotolo è confezionato singolarmente e resta quindi integro in magazzino fino alla messa in opera. Cartone da {rollsPerCase} rotoli, pari a {metersPerCase} metri. Carta certificata EU Ecolabel.',
         ],
         advantages: [
-          'Rotolo {rollLength} m × {rollWidth} cm: copre un lettino da visita standard.',
-          'Due veli goffrati incollati: assorbe senza bucarsi, non si attacca alla pelle.',
-          'Ogni rotolo confezionato singolarmente: igiene preservata in magazzino.',
-          'Pura cellulosa: carta morbida al contatto, senza pelucchi.',
+          'Rotolo {rollLength} m × {rollWidth} cm: adatto ai lettini da visita standard.',
+          'Due veli goffrati incollati: assorbimento senza perforazione.',
+          'Rotoli confezionati singolarmente: igiene preservata in magazzino.',
+          'Pura cellulosa: contatto morbido, senza pelucchi.',
           'Certificato EU Ecolabel.',
-          'Cartone da {rollsPerCase} rotoli, pari a {metersPerCase} metri di carta.',
+          'Cartone da {rollsPerCase} rotoli, pari a {metersPerCase} metri.',
         ],
         sectors: [
           'Studi medici e cliniche',
@@ -855,15 +711,8 @@ export const products = [
           'EU Ecolabel.',
           'Carta in pura cellulosa, riciclabile.',
           'Prodotto in Italia da Realcarta S.r.l., azienda certificata UNI EN ISO 9001.',
+          'Carta di protezione monouso. Prodotto non sterile, non dispositivo medico certificato.',
         ],
-        notCommunicated: [
-          'Prefustellatura e formato dei fogli prefustellati',
-          'Grammatura della carta',
-          'Diametro del rotolo e dell’anima',
-          'Dimensioni e peso del cartone',
-        ],
-        note:
-          'Carta di protezione monouso. Il produttore non presenta questa referenza come prodotto sterile né come dispositivo medico certificato, e nemmeno noi la presentiamo come tale.',
         imageAlt:
           'Rotolo di lenzuolino medico bianco accanto al suo cartone, con un pittogramma blu raffigurante un rotolo svolto su un lettino da visita.',
       },

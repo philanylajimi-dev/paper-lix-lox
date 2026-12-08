@@ -713,30 +713,50 @@ table { border-collapse: collapse; width: 100%; }
   color: var(--encre-70);
 }
 
-/* Le minimum d'achat est une condition de vente, pas une note de bas de
-   page : il prend un fond, un filet et la même graisse que le prix. */
-.moq {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--e1) var(--e3);
+/* Conditionnement et minimum d'achat : les deux conditions qui décident
+   d'une commande. Elles restent visibles sans aucune interaction, posées
+   l'une sous l'autre sur le même filet. Le minimum prend la surface orange
+   pâle : c'est une condition de vente, pas une mention. */
+.conditions {
+  display: grid;
+  gap: 1px;
   margin-top: var(--e4);
-  padding: 0.625rem 0.875rem;
-  background: var(--orange-pale);
-  border-left: 2px solid var(--orange);
+  background: var(--ligne);
 }
-.moq__l {
+.produit--alt .conditions { background: var(--ligne-forte); }
+
+.conditions > div {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.5625rem 0.875rem;
+  background: var(--blanc);
+}
+
+@media (min-width: 26rem) {
+  .conditions > div {
+    grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
+    gap: var(--e4);
+    align-items: baseline;
+  }
+}
+
+.conditions dt {
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--orange-fonce);
+  color: var(--encre-50);
 }
-.moq__v {
+
+.conditions dd {
   font-size: 0.875rem;
   font-weight: 500;
+  line-height: 1.4;
   color: var(--encre);
 }
+
+.conditions__moq { background: var(--orange-pale) !important; }
+.conditions__moq dt { color: var(--orange-fonce); }
 
 .tva {
   margin-top: var(--e3);
@@ -745,49 +765,15 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 /* ------------------------------------------------------------------ *
- * 9. Repères, description et atouts
+ * 9. Description et points forts
  * ------------------------------------------------------------------ */
 
-/* Cinq faits, cinq cadres : composition, plis, contenu, format, finition.
-   C'est ce qu'un acheteur professionnel vérifie avant de lire une ligne de
-   description. Ils restent visibles sans aucune interaction. */
-.reperes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e2);
-  margin-top: clamp(1.25rem, 3vw, var(--e5));
-}
 
-.repere {
-  padding: 0.3125rem 0.625rem;
-  background: var(--blanc);
-  border: 1px solid var(--ligne-forte);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--encre-70);
-}
-.produit--alt .repere { background: var(--blanc); }
-
-/* --- Corps de la fiche -------------------------------------------- */
-
-.produit__corps {
-  margin-top: clamp(2rem, 4.5vw, var(--e7));
-}
-
-@media (min-width: 62rem) {
-  .produit__corps {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
-    gap: clamp(2rem, 4vw, var(--e7));
-    align-items: start;
-  }
-}
 
 .texte {
   display: grid;
   gap: var(--e4);
-  max-width: 68ch;
+  max-width: 72ch;
 }
 .texte p {
   font-size: clamp(0.9375rem, 1.5vw, 1rem);
@@ -798,22 +784,15 @@ table { border-collapse: collapse; width: 100%; }
    pleine, les suivantes en gris. */
 .texte p:first-child { color: var(--encre); }
 
-.bloc__t {
-  font-family: var(--ui);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--encre-50);
-  padding-bottom: var(--e2);
-  border-bottom: 1px solid var(--ligne);
+
+
+.atouts {
+  display: grid;
+  gap: var(--e3);
 }
-.produit--alt .bloc__t { border-bottom-color: var(--ligne-forte); }
-
-.atouts { margin-top: var(--e4); }
-@media (min-width: 62rem) { .atouts { margin-top: 0; } }
-
-.atouts ul { margin-top: var(--e3); display: grid; gap: var(--e3); }
+@media (min-width: 46rem) {
+  .atouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e3) var(--e6); }
+}
 
 .atouts li {
   position: relative;
@@ -831,18 +810,6 @@ table { border-collapse: collapse; width: 100%; }
   background: var(--orange);
 }
 
-/* Les notes de prudence — version sous notre emballage, produit non
-   stérile — ne se cachent pas dans un dépliant : elles restent lisibles. */
-.note {
-  margin-top: var(--e5);
-  padding: var(--e4);
-  background: var(--gris);
-  border-left: 2px solid var(--ligne-forte);
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  color: var(--encre-70);
-}
-.produit--alt .note { background: var(--blanc); }
 
 /* ------------------------------------------------------------------ *
  * 10. Panneaux dépliables
@@ -894,15 +861,12 @@ table { border-collapse: collapse; width: 100%; }
   transform: rotate(180deg);
 }
 
-.detail__corps {
-  padding-bottom: var(--e5);
-  animation: deplier var(--duree) var(--ease);
-}
-
-@keyframes deplier {
-  from { opacity: 0; transform: translateY(-0.25rem); }
-  to   { opacity: 1; transform: none; }
-}
+/* Le corps du panneau est animé en hauteur par le script : il lui faut une
+   boîte qui coupe le débordement et un contenu dont la hauteur naturelle
+   peut être mesurée. Sans JavaScript, `details` s'ouvre instantanément —
+   le panneau reste donc parfaitement utilisable. */
+.detail__corps { overflow: hidden; }
+.detail__contenu { padding-bottom: var(--e5); }
 
 /* ------------------------------------------------------------------ *
  * 11. Tableaux techniques
@@ -973,27 +937,6 @@ table { border-collapse: collapse; width: 100%; }
   background: var(--ligne-forte);
 }
 
-/* Ce que le fabricant ne communique pas est une information en soi : on
-   l'annonce plutôt que de combler le vide par une valeur inventée. */
-.absent {
-  margin-top: var(--e4);
-  padding-top: var(--e3);
-  border-top: 1px dotted var(--ligne-forte);
-}
-.absent__t {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--encre-50);
-}
-.absent ul { margin-top: var(--e2); }
-.absent li {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--encre-50);
-}
-.absent li::before { background: var(--ligne); }
 
 /* ------------------------------------------------------------------ *
  * 12. Contact

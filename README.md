@@ -139,9 +139,35 @@ Copier un bloc produit existant à la fin du tableau `products` et remplir :
 
 **Les trois langues sont obligatoires et doivent avoir exactement la même
 structure** : mêmes clés, et le même nombre d'entrées dans chaque liste
-(`highlights`, `description`, `advantages`, `sectors`, `certifications`,
-`notCommunicated`). Le build le vérifie et refuse de produire le catalogue
-sinon.
+(`priceNotes`, `description`, `advantages`, `sectors`, `certifications`).
+Le build le vérifie et refuse de produire le catalogue sinon.
+
+Chaque langue porte ces champs :
+
+| Champ | Rôle | Visible sans clic |
+|---|---|---|
+| `name` | Nom du produit | oui |
+| `tagline` | Présentation commerciale, **deux phrases maximum** | oui |
+| `brandLabel` / `brandValue` | Marque ou gamme, en surtitre | oui |
+| `priceUnit` / `priceNotes` | Unité du prix et mentions tarifaires | oui |
+| `packaging` | Conditionnement, en une ligne | oui |
+| `moq` | Minimum d'achat | oui |
+| `description` | Paragraphes de fond | panneau 1 |
+| `advantages` | Points forts | panneau 2 |
+| `sectors` | Secteurs d'utilisation | panneau 5 |
+| `certifications` | Certifications vérifiées | panneau 6 |
+| `imageAlt` | Texte alternatif de la photographie | — |
+
+Les panneaux 3 et 4 (caractéristiques techniques, conditionnement et
+logistique) sont construits à partir de `specs` et `pack`, hors de `i18n`.
+
+Un panneau dont la liste est vide n'est pas produit : une référence sans
+certification vérifiée n'affiche pas de rubrique « Certifications » vide.
+
+**Ton des textes :** commercial, sobre, direct. Pas de métaphore, pas
+d'argument qui ne repose pas sur une caractéristique vérifiée. La `tagline`
+est la seule présentation visible sans clic : elle doit tenir en deux phrases
+et dire ce qu'est le produit, pas le vanter.
 
 Dans les textes, on écrit `{price}`, `{moqCases}`, `{size}` — jamais le chiffre
 lui-même. Le build le remplace, formaté : `19.5` devient `19,50` pour un prix,
@@ -245,6 +271,7 @@ navigateur pour vérifier (ou ouvrir en navigation privée).
 | Mémorisation de la langue | `localStorage`, clé `plx-langue` |
 | Mesure d'audience | Aucune. Pas de cookie, pas de traceur, pas de script tiers |
 | Données structurées | `Organization` et `ItemList` seulement. Volontairement **sans** balises d'offre commerciale : elles feraient apparaître le catalogue comme une boutique en ligne dans les résultats de recherche, alors qu'on ne vend pas à l'unité |
+| Panneaux dépliables | Vrais `<details>` : sans JavaScript, et pour les moteurs de recherche, tout le contenu est présent et s'ouvre normalement. Le script ne fait qu'animer la hauteur à l'ouverture et à la fermeture |
 | Année du copyright | Calculée par le navigateur, jamais écrite en dur |
 
 ---

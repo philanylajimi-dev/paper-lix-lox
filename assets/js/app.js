@@ -85,6 +85,7 @@
     if (conteneur) {
       conteneur.innerHTML = paquet.productsHtml;
       observerFiches();
+      panneaux();
     }
 
     $$('[data-lang]').forEach(function (b) {
@@ -165,6 +166,89 @@
   }
 
   /* ---------------------------------------------------------------- *
+   * Panneaux dépliables
+   * ---------------------------------------------------------------- */
+
+  /**
+   * Un <details> natif s'ouvre et se ferme d'un coup : la fermeture, surtout,
+   * est sèche. On reprend la main sur le clic pour animer la hauteur du
+   * corps, en laissant l'élément ouvert pendant toute la fermeture — sans
+   * quoi le contenu disparaîtrait avant que l'animation ne commence.
+   *
+   * Le balisage reste un <details> : sans JavaScript, et pour les moteurs de
+   * recherche, tout le contenu est là et s'ouvre normalement.
+   */
+  var DUREE_PANNEAU = 300;
+  var COURBE = 'cubic-bezier(0.22, 0.68, 0.24, 1)';
+
+  function sobre() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /** Anime le corps du panneau vers l'état demandé. */
+  function animerPanneau(details, versOuvert) {
+    var corps = details.querySelector('.detail__corps');
+    if (!corps || !corps.animate) {
+      details.open = versOuvert;
+      return;
+    }
+
+    // Attention : le navigateur laisse ce bloc mesurable même panneau fermé.
+    // Sa hauteur courante ne dit donc pas d'où partir — seul l'état logique
+    // le dit. On ne lit la hauteur réelle que pour reprendre une animation
+    // interrompue par un second clic.
+    var depart;
+    if (details.__anim) {
+      depart = corps.getBoundingClientRect().height;
+      details.__anim.cancel();
+    }
+
+    // L'élément reste ouvert pendant toute l'animation, fermeture comprise :
+    // sinon le contenu disparaîtrait avant le premier pas. L'état visé est
+    // noté à part, car `open` ne le reflète plus pendant une fermeture.
+    details.open = true;
+    details.__cible = versOuvert;
+
+    var pleine = corps.scrollHeight;
+    if (depart === undefined) depart = versOuvert ? 0 : pleine;
+    var cible = versOuvert ? pleine : 0;
+
+    var anim = corps.animate(
+      [
+        { height: depart + 'px', opacity: versOuvert ? 0.4 : 1 },
+        { height: cible + 'px', opacity: versOuvert ? 1 : 0.4 },
+      ],
+      { duration: DUREE_PANNEAU, easing: COURBE }
+    );
+
+    details.__anim = anim;
+    anim.onfinish = function () {
+      details.__anim = null;
+      details.open = versOuvert;
+      details.__cible = versOuvert;
+    };
+    anim.oncancel = function () {
+      details.__anim = null;
+    };
+  }
+
+  /** Recâble les panneaux : appelé au démarrage et après un changement de langue. */
+  function panneaux() {
+    $$('.detail').forEach(function (details) {
+      var tete = details.querySelector('.detail__tete');
+      if (!tete || tete.__cable) return;
+      tete.__cable = true;
+
+      tete.addEventListener('click', function (e) {
+        if (sobre() || !details.querySelector('.detail__corps')) return;
+        e.preventDefault();
+        var etat = details.__cible !== undefined ? details.__cible : details.open;
+        animerPanneau(details, !etat);
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- *
    * Retour en haut
    * ---------------------------------------------------------------- */
 
@@ -219,6 +303,7 @@
     });
 
     observerFiches();
+    panneaux();
     retourEnHaut();
     mesurerBarre();
 
