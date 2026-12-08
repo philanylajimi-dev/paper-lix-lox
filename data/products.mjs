@@ -34,10 +34,13 @@ export const products = [
     ref: 'AFL135',
 
     image: {
+      // Recadrée sur le produit : l'original portait 30 % de blanc au-dessus
+      // des bobines, qui les écrasaient au tiers du cadre. Recadrage seul,
+      // aucune déformation — les proportions réelles sont celles-ci.
       src: 'assets/images/bobines-afl135.webp',
-      width: 900,
-      height: 1110,
-      ratio: 'portrait',
+      width: 1100,
+      height: 859,
+      ratio: 'landscape',
     },
 
     facts: {
@@ -60,7 +63,7 @@ export const products = [
         brandLabel: 'Marque',
         brandValue: 'AF LIX LOX',
         priceUnit: '/ paquet de {rollsPerPack} rouleaux',
-        priceNotes: ['Soit {pricePerRoll} CHF HT le rouleau, à titre indicatif.'],
+        priceNotes: ['Soit {pricePerRoll} CHF HT le rouleau.'],
         packaging: 'Paquet de {rollsPerPack} rouleaux · {sheets} feuilles par rouleau',
         moq: '{moqPacks} paquets ({moqRolls} rouleaux) — {moqAmount} CHF HT',
         description: [
@@ -101,7 +104,7 @@ export const products = [
         brandLabel: 'Marke',
         brandValue: 'AF LIX LOX',
         priceUnit: '/ Packung mit {rollsPerPack} Rollen',
-        priceNotes: ['Das entspricht {pricePerRoll} CHF exkl. MwSt. pro Rolle, als Richtwert.'],
+        priceNotes: ['Das entspricht {pricePerRoll} CHF exkl. MwSt. pro Rolle.'],
         packaging: 'Packung mit {rollsPerPack} Rollen · {sheets} Blatt pro Rolle',
         moq: '{moqPacks} Packungen ({moqRolls} Rollen) — {moqAmount} CHF exkl. MwSt.',
         description: [
@@ -142,7 +145,7 @@ export const products = [
         brandLabel: 'Marchio',
         brandValue: 'AF LIX LOX',
         priceUnit: '/ confezione da {rollsPerPack} rotoli',
-        priceNotes: ['Pari a {pricePerRoll} CHF IVA esclusa al rotolo, a titolo indicativo.'],
+        priceNotes: ['Pari a {pricePerRoll} CHF IVA esclusa al rotolo.'],
         packaging: 'Confezione da {rollsPerPack} rotoli · {sheets} fogli per rotolo',
         moq: '{moqPacks} confezioni ({moqRolls} rotoli) — {moqAmount} CHF IVA esclusa',
         description: [
@@ -231,7 +234,7 @@ export const products = [
         brandLabel: 'Usage',
         brandValue: 'Sanitaires et hygiène des mains',
         priceUnit: '/ carton',
-        priceNotes: ['Soit {pricePer1000} CHF HT les 1 000 feuilles, à titre indicatif.'],
+        priceNotes: ['Soit {pricePer1000} CHF HT les 1 000 feuilles.'],
         packaging: 'Carton de {packsPerCase} paquets · {sheetsPerCase} feuilles',
         moq: '{moqCases} cartons ({moqPacks} paquets, {moqSheets} feuilles) — {moqAmount} CHF HT',
         description: [
@@ -275,7 +278,7 @@ export const products = [
         brandLabel: 'Einsatz',
         brandValue: 'Sanitärbereiche und Händehygiene',
         priceUnit: '/ Karton',
-        priceNotes: ['Das entspricht {pricePer1000} CHF exkl. MwSt. pro 1 000 Blatt, als Richtwert.'],
+        priceNotes: ['Das entspricht {pricePer1000} CHF exkl. MwSt. pro 1 000 Blatt.'],
         packaging: 'Karton mit {packsPerCase} Packungen · {sheetsPerCase} Blatt',
         moq: '{moqCases} Kartons ({moqPacks} Packungen, {moqSheets} Blatt) — {moqAmount} CHF exkl. MwSt.',
         description: [
@@ -319,7 +322,7 @@ export const products = [
         brandLabel: 'Impiego',
         brandValue: 'Servizi igienici e igiene delle mani',
         priceUnit: '/ cartone',
-        priceNotes: ['Pari a {pricePer1000} CHF IVA esclusa ogni 1 000 fogli, a titolo indicativo.'],
+        priceNotes: ['Pari a {pricePer1000} CHF IVA esclusa ogni 1 000 fogli.'],
         packaging: 'Cartone da {packsPerCase} confezioni · {sheetsPerCase} fogli',
         moq: '{moqCases} cartoni ({moqPacks} confezioni, {moqSheets} fogli) — {moqAmount} CHF IVA esclusa',
         description: [
@@ -414,7 +417,7 @@ export const products = [
         brandLabel: 'Usage',
         brandValue: 'Restauration et service de table',
         priceUnit: '/ carton',
-        priceNotes: ['Soit {pricePerPack} CHF HT le paquet de {napkinsPerPack} serviettes, à titre indicatif.'],
+        priceNotes: ['Soit {pricePerPack} CHF HT le paquet de {napkinsPerPack} serviettes.'],
         packaging: 'Carton de {packsPerCase} paquets · {napkinsPerCase} serviettes',
         moq: '{moqCases} cartons ({moqPacks} paquets, {moqNapkins} serviettes) — {moqAmount} CHF HT',
         description: [
@@ -455,7 +458,7 @@ export const products = [
         brandLabel: 'Einsatz',
         brandValue: 'Gastronomie und Tischservice',
         priceUnit: '/ Karton',
-        priceNotes: ['Das entspricht {pricePerPack} CHF exkl. MwSt. pro Packung mit {napkinsPerPack} Servietten, als Richtwert.'],
+        priceNotes: ['Das entspricht {pricePerPack} CHF exkl. MwSt. pro Packung mit {napkinsPerPack} Servietten.'],
         packaging: 'Karton mit {packsPerCase} Packungen · {napkinsPerCase} Servietten',
         moq: '{moqCases} Kartons ({moqPacks} Packungen, {moqNapkins} Servietten) — {moqAmount} CHF exkl. MwSt.',
         description: [
@@ -496,7 +499,7 @@ export const products = [
         brandLabel: 'Impiego',
         brandValue: 'Ristorazione e servizio di sala',
         priceUnit: '/ cartone',
-        priceNotes: ['Pari a {pricePerPack} CHF IVA esclusa a confezione da {napkinsPerPack} tovaglioli, a titolo indicativo.'],
+        priceNotes: ['Pari a {pricePerPack} CHF IVA esclusa a confezione da {napkinsPerPack} tovaglioli.'],
         packaging: 'Cartone da {packsPerCase} confezioni · {napkinsPerCase} tovaglioli',
         moq: '{moqCases} cartoni ({moqPacks} confezioni, {moqNapkins} tovaglioli) — {moqAmount} CHF IVA esclusa',
         description: [
